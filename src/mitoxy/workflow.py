@@ -40,7 +40,12 @@ STAGES={
  'epic':dict(depends=['tcga_comparators','cptac_comparators'],groups=['TCGA-TPM','CPTAC-package','EPIC']),
  'pathway_scores':dict(depends=['tcga_comparators']),
  'competitive_gsea':dict(depends=['tcga_comparators']),
- 'figure6':dict(depends=['cellular','immune','javelin_context']),
+ 'round2_revision':dict(depends=['survival','tcga_sensitivities','cptac','tracerx','checkmate','spatial'],
+                        notebook='round2_revision'),
+ 'figure6':dict(depends=['umap','immune','communication']),
+ 'figure8':dict(depends=['clinical','cellular','round2_revision']),
+ 'supplement9':dict(depends=['evolution']),
+ 'supplement10':dict(depends=['javelin_context']),
  'figure7':dict(depends=['trials','checkmate']),
  'supplement1':dict(depends=['survival']),
  'supplement3':dict(depends=['architecture']),
@@ -48,11 +53,11 @@ STAGES={
  'supplement2':dict(depends=['tcga_comparators','cptac_comparators']),
  'supplement4':dict(depends=['evolution_sensitivity','evolution']),
  'supplement8':dict(depends=['communication']),
- 'figure2':dict(depends=['clinical']),
+ 'figure2':dict(depends=['clinical','tracerx']),
  'figure1':dict(depends=['source_scores','source_pathways']),
- 'figure3':dict(depends=['tcga_comparators','cptac_comparators']),
+ 'figure3':dict(depends=['tcga_comparators','cptac_comparators','pathway_scores','competitive_gsea']),
  'figure4':dict(depends=['tracerx']),
- 'figure5':dict(depends=['evolution']),
+ 'figure5':dict(depends=['evolution','round2_revision']),
  'cellular_plots':dict(depends=['cellular']),
  'umap_plots':dict(depends=['umap']),
 }
@@ -75,7 +80,7 @@ def run(stage):
     spec=STAGES[stage]
     if spec.get('notebook'):
         from .recovered_inputs import prepare
-        prepare(include_gdc=stage in ['tcga','clinical','molecular','survival'])
+        if stage!='round2_revision':prepare(include_gdc=stage in ['tcga','clinical','molecular','survival'])
         return execute_notebook('cohorts/'+spec['notebook']+'/analysis.ipynb')
     if stage=='immune':
         from .immune import analyze
@@ -141,6 +146,15 @@ def run(stage):
         return {'figure7':supplementary_plots.treatment,'supplement2':supplementary_plots.comparators,'supplement4':supplementary_plots.evolution,'supplement8':supplementary_plots.communication}[stage]()
     if stage=='tables':
         return subprocess.run([sys.executable,str(ROOT/'scripts/export_tables.py')],check=True,cwd=ROOT)
+    if stage=='figure8':
+        from .framework import framework
+        return framework()
+    if stage=='supplement9':
+        from .figures import regional_supplement
+        return regional_supplement()
+    if stage=='supplement10':
+        from .supplementary_plots import javelin_supplement
+        return javelin_supplement()
     if stage=='figure2':return execute_notebook('figures/figure2.ipynb')
     if stage.startswith('figure'):
         from . import figures
@@ -156,7 +170,16 @@ def execute(stage,download=False):
     try:
         groups=STAGES[stage].get('groups',[])
         if download and groups:download_public(groups=groups)
-        run(stage);status='computed'
+        if not STAGES[stage].get("notebook") and stage not in {"tables", "figure2", "communication"}:
+            # Do not retain matrix allocations or imported analysis libraries across stages.
+            env = os.environ.copy()
+            env["PYTHONPATH"] = str(ROOT / "src") + os.pathsep + env.get("PYTHONPATH", "")
+            subprocess.run([sys.executable, "-u", "-c",
+                            "import sys; from mitoxy.workflow import run; run(sys.argv[1])", stage],
+                           cwd=ROOT, env=env, check=True)
+        else:
+            run(stage)
+        status="computed"
     except Exception as exc:error=f'{type(exc).__name__}: {exc}';raise
     finally:
         output=ROOT/'results/run_records.json'

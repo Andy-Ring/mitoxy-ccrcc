@@ -63,6 +63,15 @@
     ]
   },
   {
+    "output": "Figure 8",
+    "stages": [
+      "figure8"
+    ],
+    "files": [
+      "figures/Figure_8.pdf"
+    ]
+  },
+  {
     "output": "Figure S1",
     "stages": [
       "supplement1"
@@ -135,6 +144,24 @@
     ]
   },
   {
+    "output": "Figure S9",
+    "stages": [
+      "supplement9"
+    ],
+    "files": [
+      "figures/Figure_S9.pdf"
+    ]
+  },
+  {
+    "output": "Figure S10",
+    "stages": [
+      "supplement10"
+    ],
+    "files": [
+      "figures/Figure_S10.pdf"
+    ]
+  },
+  {
     "output": "Table S1",
     "stages": [
       "tables"
@@ -165,7 +192,7 @@
       "results/proteomics/mTOR_RNA_protein.csv",
       "results/proteomics/seven_phosphosites.csv",
       "results/proteomics/phosphosite_identity_mapping.csv",
-      "results/GSE210041/archived_summary.csv",
+      "results/GSE210041/revised_epithelial.csv",
       "results/GSE210041/hypoxia_coupling.csv",
       "results/GSE210041/definition_ranges.csv",
       "results/GSE210041/spatial_grid_all_definitions.csv.gz",
@@ -231,6 +258,23 @@
       "results/proteomics/kinase_activity_models.csv",
       "results/proteomics/kinase_coverage.csv",
       "results/CPTAC_proliferation_models.csv"
+    ]
+  },
+  {
+    "output": "Table S4",
+    "stages": [
+      "tables"
+    ],
+    "files": [
+      "tables/Supplementary_Table_S4.xlsx",
+      "results/round2_revision/ordinal_grade.csv",
+      "results/round2_revision/tcga_component_models.csv",
+      "results/round2_revision/tracerx_matched_models.csv",
+      "results/round2_revision/estimate_history.csv",
+      "results/round2_revision/tracerx_omnibus.csv",
+      "results/round2_revision/ordinal_grade_thresholds.csv",
+      "data/processed/supplementary_figure_s1/tcga_survival_audit.csv",
+      "results/round2_revision/tracerx_influence.csv"
     ]
   }
 ]

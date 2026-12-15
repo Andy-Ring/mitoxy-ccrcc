@@ -1,6 +1,6 @@
 """Public GSE210041 counts → spatial scores, definitions and permutations.
 
-Archived, grid and cross-family specifications remain separate. The original
+Revised epithelial, grid and cross-family specifications remain separate. The original
 submitted marker sets are not recoverable from the available source scripts.
 """
 import itertools
@@ -56,7 +56,7 @@ def zmarkers(d,genes,round_to=None):
     return z.round(round_to) if round_to is not None else z
 
 
-def archived_score(x, genes, selected):
+def revised_score(x, genes, selected):
     """Retain sparse normalization and per-gene reduction order of source code.
 
     Spatial ranks contain ties; vectorizing these reductions can break ties at
@@ -105,15 +105,15 @@ def analyze(nperm=5000,n_random=2000):
     tc,mc=combos(TP),combos(MP)
     maps=[]
     for name,(x,bars,genes,pos,d) in slides.items():
-        # Archived alternative: float64 normalization, original H5 ordering,
+        # Revised epithelial definition: float64 normalization, original H5 ordering,
         # fixed nominal marker denominators and sklearn neighbor tie handling.
         cols=list(dict.fromkeys(tp+mp+EQUAL+MY4));z=zmarkers(d,cols)
-        eq=archived_score(x,genes,EQUAL);my4=archived_score(x,genes,MY4)
-        tumor=archived_score(x,genes,TUMOR);myel=archived_score(x,genes,MYELOID)
+        eq=revised_score(x,genes,EQUAL);my4=revised_score(x,genes,MY4)
+        tumor=revised_score(x,genes,TUMOR);myel=revised_score(x,genes,MYELOID)
         xy=d[['pxl_col','pxl_row']].to_numpy(float)
         r,masks,null=evaluate(eq,my4,tumor,myel,xy,nperm=nperm,seed=20260913,neighbor='sklearn')
-        summary.append(dict(sample=name,analysis='archived_alternative',**r))
-        np.save(out/f'{name}_archived_permutation_null.npy',null)
+        summary.append(dict(sample=name,analysis='revised_epithelial',**r))
+        np.save(out/f'{name}_revised_permutation_null.npy',null)
         mapping=pd.DataFrame(dict(barcode=bars,Equal4=eq,Myeloid4=my4,tumor_score=tumor,
                  myeloid_abundance=myel,malignant_enriched=masks['malignant'],myeloid_enriched=masks['myeloid']),index=bars)
         mapping=mapping.join(pos[['pxl_col','pxl_row']]);mapping['sample']=name
@@ -130,7 +130,7 @@ def analyze(nperm=5000,n_random=2000):
                      tumor_panel=tn,myeloid_panel=mn,tumor_genes=';'.join(tgs),myeloid_genes=';'.join(mgs),
                      tumor_quantile=tq,myeloid_quantile=mq,reciprocal_exclusion_quantile=ex,**r))
         # Cross-family scripts used scanpy float32 normalization and cKDTree.
-        # Retain that numerical convention separately from the archived/grid runs.
+        # Retain that numerical convention separately from the revised epithelial/grid runs.
         import scanpy as sc
         import anndata as ad
         a=ad.AnnData(x.astype(np.float32),obs=pos.copy(),var=pd.DataFrame(index=genes))
@@ -147,8 +147,8 @@ def analyze(nperm=5000,n_random=2000):
             ts=list(tc[rng.integers(len(tc))]);ms=list(mc[rng.integers(len(mc))])
             r,_,_=evaluate(ce,cm,cz[ts].mean(axis=1).to_numpy(),cz[ms].mean(axis=1).to_numpy(),cxy)
             random.append(dict(sample=name,definition=b,tumor_genes=';'.join(ts),myeloid_genes=';'.join(ms),**r))
-        print(f'{name}: archived, grid and cross-family analyses computed',flush=True)
-    for filename,rows in [('archived_summary.csv',summary),('spatial_grid_all_definitions.csv.gz',grid),
+        print(f'{name}: revised epithelial, grid and cross-family analyses computed',flush=True)
+    for filename,rows in [('revised_epithelial.csv',summary),('spatial_grid_all_definitions.csv.gz',grid),
                           ('cross_family_all_definitions.csv.gz',random),('hypoxia_coupling.csv',pre)]:
         pd.DataFrame(rows).to_csv(out/filename,index=False)
     ranges=[]
@@ -159,6 +159,6 @@ def analyze(nperm=5000,n_random=2000):
     pd.DataFrame(ranges).to_csv(out/'definition_ranges.csv',index=False)
     (out/'methods.json').write_text(json.dumps(dict(nperm=nperm,n_random=n_random,
        original_submitted='Not regenerated: original marker definitions are not recorded in available source code',
-       archived_seed=20260913,cross_family_seed=20261110,grid_rounding_decimals=12,
-       missing_archived_tumor_markers=sorted(set(TUMOR)-set(tp))),indent=2)+'\n')
+       revised_seed=20260913,cross_family_seed=20261110,grid_rounding_decimals=12,
+       missing_revised_tumor_markers=sorted(set(TUMOR)-set(tp))),indent=2)+'\n')
     return pd.DataFrame(summary),pd.DataFrame(ranges)

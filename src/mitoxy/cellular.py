@@ -6,7 +6,7 @@ import numpy as np
 import pandas as pd
 from scipy import sparse, stats
 from statsmodels.stats.multitest import multipletests
-from .data import ROOT, sha256
+from .data import ROOT, sha256, staged_path
 from .tenx import read_counts
 
 GENES = ['BAK1','BAX','BID','SLC7A11']
@@ -57,12 +57,17 @@ def build_counts():
     # Preserve author cell order, rather than relying on filesystem ordering.
     order = obs.index.get_indexer(annotations.index); x=x[order]; obs=obs.iloc[order]
     out=ROOT/'data/derived/GSE159115'; out.mkdir(parents=True,exist_ok=True)
-    sparse.save_npz(out/'GSE159115_ccRCC_cell_gene_counts.npz',x)
-    obs.to_csv(out/'GSE159115_ccRCC_cell_metadata.csv.gz')
-    pd.DataFrame({'gene_id':gene_ids,'gene_symbol':symbols}).to_csv(out/'GSE159115_gene_order.csv',index=False)
-    pd.DataFrame(evidence).to_csv(out/'public_matrix_annotation_checks.csv',index=False)
     if (obs.public_total_UMI <= 0).any():
         raise ValueError('Zero-count annotated cells')
+    # Readers see only finished files, including the compressed matrix.
+    with staged_path(out/'GSE159115_ccRCC_cell_gene_counts.npz') as tmp:
+        sparse.save_npz(tmp, x)
+    with staged_path(out/'GSE159115_ccRCC_cell_metadata.csv.gz') as tmp:
+        obs.to_csv(tmp)
+    with staged_path(out/'GSE159115_gene_order.csv') as tmp:
+        pd.DataFrame({'gene_id':gene_ids,'gene_symbol':symbols}).to_csv(tmp,index=False)
+    with staged_path(out/'public_matrix_annotation_checks.csv') as tmp:
+        pd.DataFrame(evidence).to_csv(tmp,index=False)
     return x,obs,symbols
 
 

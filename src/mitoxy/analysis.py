@@ -56,6 +56,19 @@ def tracerx():
     patient['grade'] = pd.to_numeric(patient['Fuhrman Grade'], errors='coerce')
     patient['stage'] = patient['Overall Stage'].map({'I':1, 'II':2, 'III':3, 'IV':4})
     patient['punctuated'] = ann.groupby('Patient').Condition.first().eq('Punctuated').astype(int)
+    # Use the same annotations and patient reference for both R2 expression scales.
+    from .round2 import regional_scores
+    if ann.groupby('Patient').EvoType.nunique().gt(1).any():
+        raise ValueError('Inconsistent evolutionary subtype within patient')
+    col = next(c for c in clinical if c.strip().lower() in {'sex','gender'})
+    extra = ann.groupby('Patient')[['Condition','EvoType']].first().join(clinical[col].rename('Sex'))
+    extra['male'] = extra.Sex.str.strip().str.upper().map({'M':1.,'F':0.,'MALE':1.,'FEMALE':0.})
+    if extra.male.isna().any() and extra.Sex[extra.male.isna()].notna().any():
+        raise ValueError('Unexpected TRACERx sex category')
+    meta = patient[['Age','grade','stage','purity','wgii','ITH','punctuated']].join(extra)
+    meta = meta.rename(columns={'Age':'age','wgii':'wgi','ITH':'ith','Condition':'condition'})
+    for scale,values in regional_scores(expression.loc[GENES,ann.index].T, ann.Patient).items():
+        meta.join(values).to_csv(ROOT/f'data/derived/TRACERx_{scale}_R2.csv',index_label='patient')
     d = patient.dropna(subset=FULL).copy()
     # Retain historical architecture alternatives as explicitly named sensitivities.
     # Their patient-component weights are distinct from canonical regional Equal4.

@@ -9,6 +9,26 @@ from .survival import cox,bh,km_median
 
 GENES=['BAK1','BAX','BID','SLC7A11'];MY4=['MYD88','TNF','TLR2','TLR4']
 
+def historical_counts(d, mask_path=None):
+    """Audit membership after the public RNA_ID join. Never use a prior mask for inference."""
+    import hashlib, re
+    path = mask_path or ROOT/'config/history/checkmate025_prefigure_masks.csv'
+    mask = pd.read_csv(path, index_col='rna_key')
+    keys = d.RNA_ID.map(lambda s: hashlib.sha256(re.sub('[^A-Z0-9]', '', str(s).upper()).encode()).hexdigest())
+    if not (keys.is_unique and mask.index.is_unique and mask.index.isin(keys).all()):
+        raise ValueError('Historical RNA identifiers do not reconcile uniquely')
+    events = d.set_index(keys).OS_CNSR
+    if not events.isin([0,1]).all():
+        raise ValueError('Incomplete or invalid OS events')
+    if not mask.previous_corrected_OS.isin([True,False]).all():
+        raise ValueError('Invalid interim inclusion flag')
+    old = events.loc[mask.index]
+    interim = old[mask.previous_corrected_OS.eq(True)]
+    return dict(original_profiles=len(old), deaths=int(old.sum()), censored=int((1-old).sum()),
+                interim_profiles=len(interim), interim_deaths=int(interim.sum()),
+                additional_profiles=len(events)-len(old), interim_age_exclusions=len(old)-len(interim),
+                mask_sha256=sha256(path))
+
 def event_diagnostics(d):
     rows=[]
     for arm,g in d.groupby('Arm'):
@@ -117,5 +137,5 @@ def analyze(expression_transform='as_released'):
         gene_z_ddof=0,score_z_ddof=0,event_mapping='1=event; 0=censored; retained study specification',
         clinical_n=len(cc),matched_n=len(d),matched_by_arm=d.Arm.value_counts().to_dict(),
         ties='Breslow',primary_family='8 within-arm contrasts',interaction_family='8 scores × 3 endpoints',
-        historical_236_case_mask='not available; exact public RNA_ID join is used'),indent=2)+'\n')
+        historical_cohorts=historical_counts(d)),indent=2)+'\n')
     return results,interactions

@@ -52,17 +52,30 @@ def cellular():
     save(fig,'Figure_S5')
 
 
+
+def embedding_panel(ax,d,col):
+    if col=='Equal4':
+        lim=np.quantile(np.abs(d.Equal4),.98)
+        im=ax.scatter(d.UMAP1,d.UMAP2,c=d.Equal4,s=1.3,cmap='coolwarm',linewidths=0,
+                      norm=TwoSlopeNorm(vmin=-lim,vcenter=0,vmax=lim),rasterized=True)
+        ax.figure.colorbar(im,ax=ax,shrink=.65,label='Equal4',extend='both')
+    else:
+        cmap=plt.get_cmap('tab20')
+        for i,label in enumerate(sorted(d[col].unique())):
+            a=d[d[col].eq(label)]
+            ax.scatter(a.UMAP1,a.UMAP2,s=1.3,color=cmap(i),label=label,linewidths=0,rasterized=True)
+        ax.legend(frameon=False,fontsize=7,markerscale=4,loc='upper center',
+                  bbox_to_anchor=(.5,-.13),ncol=4 if col=='anno' else 3,
+                  columnspacing=.9,handletextpad=.25,handlelength=1)
+    ax.set(xlabel='UMAP1',ylabel='UMAP2',xticks=[],yticks=[])
+    ax.grid(False)
+
+
 def umap():
-    style();d=pd.read_csv(ROOT/'results/GSE159115/UMAP_coordinates_scores.csv.gz')
-    fig,axs=plt.subplots(1,3,figsize=(14,4.5),layout='constrained')
-    for ax,col in zip(axs[:2],['anno','patient']):
-        values=sorted(d[col].unique());cmap=plt.get_cmap('tab20')
-        for i,label in enumerate(values):
-            a=d[d[col].eq(label)];ax.scatter(a.UMAP1,a.UMAP2,s=1.3,color=cmap(i),label=label,linewidths=0,rasterized=True)
-        ax.legend(frameon=False,fontsize=6,markerscale=3,loc='upper left',ncol=2 if col=='anno' else 1)
-    lim=np.quantile(np.abs(d.Equal4),.98)
-    im=axs[2].scatter(d.UMAP1,d.UMAP2,c=d.Equal4,s=1.3,cmap='coolwarm',linewidths=0,norm=TwoSlopeNorm(vmin=-lim,vcenter=0,vmax=lim),rasterized=True)
-    fig.colorbar(im,ax=axs[2],shrink=.65,label='Equal4',extend='both')
-    for ax,label in zip(axs,'ABC'):
-        ax.set(xlabel='UMAP1',ylabel='UMAP2',xticks=[],yticks=[]);ax.grid(False);letter(ax,label)
+    style()
+    d=pd.read_csv(ROOT/'results/GSE159115/UMAP_coordinates_scores.csv.gz')
+    fig,axs=plt.subplots(1,3,figsize=(14,5.6),layout='constrained')
+    for ax,col,label in zip(axs,['anno','patient','Equal4'],'ABC'):
+        embedding_panel(ax,d,col)
+        letter(ax,label)
     save(fig,'Figure_S7')

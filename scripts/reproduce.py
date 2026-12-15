@@ -8,9 +8,17 @@ p=argparse.ArgumentParser(description=__doc__)
 p.add_argument('--stages',nargs='+',choices=list(STAGES))
 p.add_argument('--all',action='store_true',help='Run every integrated stage; unresolved manuscript coverage gives a nonzero exit')
 p.add_argument('--download',action='store_true',help='Fetch and verify each stage\'s available public inputs')
+p.add_argument('--fetch-only',action='store_true',help='Download and verify all analytical inputs and stage notebook aliases without fitting models')
 p.add_argument('--list',action='store_true',help='Show stages and dependencies')
 p.add_argument('--check-coverage',action='store_true')
 a=p.parse_args()
+if a.fetch_only:
+ from mitoxy.data import download_public
+ from mitoxy.recovered_inputs import prepare
+ inputs=download_public()
+ prepare(include_gdc=True)
+ print(f'Verified {len(inputs)} public downloads and staged the pinned GDC clinical records.')
+ sys.exit(0)
 if a.list:
  print(json.dumps(STAGES,indent=2));sys.exit(0)
 if a.check_coverage:

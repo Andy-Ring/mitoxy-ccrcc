@@ -40,7 +40,7 @@ def box(ax, x, y, text, color=BLUE, transform=None, **kwargs):
                   fc='white',ec=to_rgba(color,.55),lw=.6),**kwargs)
 
 def forest(ax,d,labels,color=BLUE,xlabel='Coefficient (95% CI)',value='beta',
-           null=0,symbol='β',log=False,annotate=True,colors=None):
+           null=0,symbol='β',log=False,annotate=True,colors=None,digits=2):
     d=d.reset_index(drop=True)
     palette=colors if colors is not None else [color]*len(d)
     lower=np.nanmin(d.ci_low); upper=np.nanmax(d.ci_high)
@@ -61,7 +61,7 @@ def forest(ax,d,labels,color=BLUE,xlabel='Coefficient (95% CI)',value='beta',
                     fmt='o',capsize=3,markersize=4,mec='white',mew=.5,
                     elinewidth=1.2,color=c,zorder=3)
         if annotate:
-            lines=[f'{symbol} = {r[value]:.2f}']
+            lines=[f'{symbol} = {r[value]:.{digits}f}']
             p=next((r[k] for k in ['p_value','p','p_exact'] if k in r),None)
             if p is not None:lines.append('P '+('' if p==0 else '= ')+ptext(p))
             q=next((r[k] for k in ['fdr','q_BH_24','q'] if k in r),None)

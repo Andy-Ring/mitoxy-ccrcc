@@ -1,0 +1,27 @@
+{
+  "source": "https://api.gdc.cancer.gov/cases",
+  "query": {
+    "filters": "{\"op\": \"in\", \"content\": {\"field\": \"project.project_id\", \"value\": [\"TCGA-KIRC\"]}}",
+    "format": "JSON",
+    "size": 2000,
+    "expand": "diagnoses,demographic,follow_ups",
+    "fields": "submitter_id,case_id,primary_site,disease_type"
+  },
+  "status": {
+    "commit": "8f7c2a51ab0084b216ad1b62a3fae8b945439c53",
+    "data_release": "Data Release 46.0 - August 10, 2026",
+    "data_release_version": {
+      "major": 46,
+      "minor": 0,
+      "release_date": "2026-08-10"
+    },
+    "status": "OK",
+    "tag": "8.5.0",
+    "version": 1
+  },
+  "retrieval_date": "2026-12-14",
+  "cases": 537,
+  "sha256": "3cef8ed674214bb33955f6c06d8ee273686b2f104231b0daf437f9700b8a0f89",
+  "bytes": 240364,
+  "description": "Public case barcodes, demographic fields, primary diagnoses and dated follow-ups only. Sorted by submitter_id. The analysis checks the checksum of this projection."
+}

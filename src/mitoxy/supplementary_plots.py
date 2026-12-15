@@ -42,6 +42,37 @@ def paired(ax,d,group,value):
     ax.set(xticks=[0,1],xticklabels=['Low','High'],ylabel={'median_UMI':'Median UMI per macrophage','n_detected':'Detected interactions','sum_lr_means':'Summed interaction magnitude'}[value],xlim=(-.2,1.2))
     ax.set_title(f'Exact paired P={exact_signed_rank(w.iloc[:,1],w.iloc[:,0]):.3g}',fontsize=10)
 
+def interaction_panels(root,pairs,ligands,hatch):
+    d=pd.read_csv(root/'main/macro_to_T_interaction_consistency.csv');adj=pd.read_csv(root/'umi_adjusted/macro_to_T_interaction_consistency.csv')
+    d=d[d.all_patients_same_direction.astype(bool)].copy()
+    d=pd.concat([d[d.median_diff.lt(0)].nsmallest(10,'median_diff'),d[d.median_diff.gt(0)].nlargest(10,'median_diff')]).sort_values('median_diff',ascending=False)
+    consistent=adj.loc[adj.all_patients_same_direction.eq(True)].set_index('pair').median_diff
+    labels=[r.pair.replace(' -> ',' → ')+f' ({r.n_patients})' for r in d.itertuples()]
+    colors=[C[1] if v>0 else C[0] for v in d.median_diff]
+    bars=pairs.barh(labels,d.median_diff,color=colors)
+    pairs.tick_params(axis='y',labelsize=7)
+    pairs.invert_yaxis()
+    pairs.axvline(0,lw=.65,color=C[4])
+    pairs.grid(axis='y',visible=False)
+    if hatch:
+        for bar,row,col in zip(bars,d.itertuples(),colors):
+            if np.sign(consistent.get(row.pair,0))!=np.sign(row.median_diff):
+                bar.set_facecolor('white')
+                bar.set_edgecolor(col)
+                bar.set_hatch('////')
+                bar.set_linewidth(.7)
+    pairs.set_xlabel('Median within-patient difference in LR magnitude\n(Mitoxy-high − Mitoxy-low)')
+    names=['CXCL16','CXCL10','CXCL9','TGFB1','CD86','LGALS9','CD274','PDCD1LG2','HLA-DRA','SPP1','IL10','APOE','C1QA']
+    main=pd.read_csv(root/'main/macrophage_ligands_High_vs_Low.csv').set_index('gene').loc[names]
+    adjusted=pd.read_csv(root/'umi_adjusted/macrophage_ligands_High_vs_Low.csv').set_index('gene').loc[names]
+    y=np.arange(len(names));ligands.scatter(main.median_diff,y-.10,color=C[4],s=16,label='Main split');ligands.scatter(adjusted.median_diff,y+.10,facecolors='white',edgecolors='#8B98A6',s=16,label='Library-size adjusted')
+    lo=min(main.median_diff.min(),adjusted.median_diff.min());hi=max(main.median_diff.max(),adjusted.median_diff.max());span=hi-lo
+    for i,r in enumerate(main.itertuples()):
+        if i%2==0:ligands.axhspan(i-.45,i+.45,color='#F0F5F7',zorder=0)
+        ligands.text(hi+.07*span,i,f'{r.n_high_greater}/{r.n}; P={ptext(r.p_exact)}',va='center',fontsize=7)
+    ligands.set(yticks=y,yticklabels=names,ylim=(len(names)-.5,-1.5),xlim=(lo-.1*span,hi+.8*span),xlabel='Median difference, log-normalized\n(Mitoxy-high − Mitoxy-low)');ligands.legend(loc='upper left',bbox_to_anchor=(0,1.12),fontsize=7);ligands.axvline(0,ls='--',color='#AAB5C1',lw=.8);ligands.grid(axis='y',visible=False)
+
+
 def communication():
     style();root=ROOT/'results/LIANA';fig=plt.figure(figsize=(14,14),layout='constrained')
     gs=fig.add_gridspec(3,6,height_ratios=[1,1.8,1.1]);ax=[fig.add_subplot(gs[0,0:2]),fig.add_subplot(gs[0,2:4]),fig.add_subplot(gs[0,4:6]),fig.add_subplot(gs[1,0:3]),fig.add_subplot(gs[1,3:6]),fig.add_subplot(gs[2,0:3]),fig.add_subplot(gs[2,3:6])]
@@ -49,39 +80,38 @@ def communication():
     summary=pd.read_csv(root/'main/macro_to_T_per_patient_summary.csv')
     paired(ax[1],summary,'source','n_detected');paired(ax[2],summary,'source','sum_lr_means')
     for a in ax[:3]:a.set_xticklabels(['Mitoxy-low','Mitoxy-high'])
-    d=pd.read_csv(root/'main/macro_to_T_interaction_consistency.csv');adj=pd.read_csv(root/'umi_adjusted/macro_to_T_interaction_consistency.csv')
-    d=d[d.all_patients_same_direction.astype(bool)].copy()
-    d=pd.concat([d[d.median_diff.lt(0)].nsmallest(10,'median_diff'),d[d.median_diff.gt(0)].nlargest(10,'median_diff')]).sort_values('median_diff',ascending=False)
-    retained=set(adj.loc[adj.all_patients_same_direction.astype(bool),'pair'])
-    bars=ax[3].barh(d.pair.str.replace('^',' → ',regex=False),d.median_diff,color=[C[1] if v>0 else C[0] for v in d.median_diff]);ax[3].tick_params(axis='y',labelsize=7);ax[3].invert_yaxis()
-    for bar,name in zip(bars,d.pair):
-        if name not in retained:bar.set_hatch('///')
-    ax[3].set_xlabel('Median within-patient difference in LR magnitude\n(Mitoxy-high − Mitoxy-low)')
-    names=['CXCL16','CXCL10','CXCL9','TGFB1','CD86','LGALS9','CD274','PDCD1LG2','HLA-DRA','SPP1','IL10','APOE','C1QA']
-    main=pd.read_csv(root/'main/macrophage_ligands_High_vs_Low.csv').set_index('gene').loc[names]
-    adjusted=pd.read_csv(root/'umi_adjusted/macrophage_ligands_High_vs_Low.csv').set_index('gene').loc[names]
-    y=np.arange(len(names));ax[4].scatter(main.median_diff,y-.10,color=C[4],s=16,label='Main split');ax[4].scatter(adjusted.median_diff,y+.10,facecolors='white',edgecolors='#8B98A6',s=16,label='Library-size adjusted')
-    lo=min(main.median_diff.min(),adjusted.median_diff.min());hi=max(main.median_diff.max(),adjusted.median_diff.max());span=hi-lo
-    for i,r in enumerate(main.itertuples()):
-        if i%2==0:ax[4].axhspan(i-.45,i+.45,color='#F0F5F7',zorder=0)
-        ax[4].text(hi+.07*span,i,f'{r.n_high_greater}/{r.n}; P={ptext(r.p_exact)}',va='center',fontsize=7)
-    ax[4].set(yticks=y,yticklabels=names,ylim=(len(names)-.5,-1.5),xlim=(lo-.1*span,hi+.8*span),xlabel='Median difference, log-normalized\n(Mitoxy-high − Mitoxy-low)');ax[4].legend(loc='upper left',bbox_to_anchor=(0,1.12),fontsize=7);ax[4].axvline(0,ls='--',color='#AAB5C1',lw=.8);ax[4].grid(axis='y',visible=False)
+    interaction_panels(root,ax[3],ax[4],hatch=False)
     d=pd.read_csv(root/'main/patient_T_programs_vs_macrophage_Equal4.csv')
     for a,col in zip([ax[5],ax[6]],['T_cytotoxic','T_exhaustion']):
         a.scatter(d.macrophage_Equal4,d[col],s=30+120*d.n_T_cells/d.n_T_cells.max(),color=C[3],alpha=.65,edgecolor='white',lw=.5)
         for r in d.itertuples():a.annotate(str(r[1]).removeprefix('SS_'),(r.macrophage_Equal4,getattr(r,col)),xytext=(4,4),textcoords='offset points',fontsize=7)
         r,p=spearmanr(d.macrophage_Equal4,d[col]);a.set(xlabel='Mean macrophage Equal4 (per patient)',ylabel=col.replace('_',' ')+' program',title=f'Spearman ρ={r:.2f}; P={ptext(p)} (n={len(d)})');a.margins(.18)
-    finish(fig,'S8',{'tables':'results/LIANA/main','sensitivity':'results/LIANA/umi_adjusted','note':'Up to ten consistently signed interactions per direction, retaining the current display selection; hatching denotes loss of sign consistency after UMI adjustment'})
+    finish(fig,'S8',{'tables':'results/LIANA/main','sensitivity':'results/LIANA/umi_adjusted','note':'Up to ten consistently signed interactions per direction, retaining the current display selection; Figure 6G identifies pairs sensitive to UMI adjustment'})
 
 
 def treatment():
-    style();fig,axs=plt.subplots(2,2,figsize=(13,9),layout='constrained');root=ROOT/'data/processed/figure_6_clean'
+    style()
+    fig=plt.figure(figsize=(13,10),layout='constrained')
+    gs=fig.add_gridspec(2,2)
+    axs=[fig.add_subplot(gs[i,j]) for i,j in [(0,0),(0,1),(1,0)]]
+    sub=gs[1,1].subgridspec(2,1,height_ratios=[1,1.65])
+    axs.extend([fig.add_subplot(sub[i]) for i in range(2)])
+    root=ROOT/'data/processed/figure_6_clean'
     specs=[('panel_a_2d_subgroups.csv','subgroup'),('panel_b_formal_interactions.csv','score'),('panel_c_context_interactions.csv','context_stratum')]
-    for ax,(file,label),color in zip(axs.flat,specs,[C[0],C[3],C[2]]):
-        d=pd.read_csv(root/file);ratio_forest(ax,d,'hr',d[label].str.replace(' / ',' /\n',regex=False).tolist(),color=color)
+    for ax,(file,label),color in zip(axs,specs,[C[0],C[3],C[2]]):
+        if label=='score':
+            d=pd.read_csv(root/'panel_b_full_fdr_family.csv').set_index('score').loc[
+                ['Mitoxy','Core3','Myeloid trigger','SLC7A11']].reset_index()
+        else:
+            d=pd.read_csv(root/file)
+        ratio_forest(ax,d,'hr',d[label].str.replace(' / ',' /\n',regex=False).tolist(),color=color)
     d=pd.read_csv(ROOT/'results/CheckMate025/interaction_models.csv');d=d[d.score.eq('Equal4')]
-    ratio_forest(axs[1,1],d,'HR',[f'{r.endpoint} ({r.ratio_type}, n={r.n})' for r in d.itertuples()],color=C[3],symbol='ratio')
-    for ax,label in zip(axs.flat,['Avelumab + axitinib vs sunitinib PFS hazard ratio','JAVELIN treatment-interaction hazard ratio','Mitoxy × treatment interaction hazard ratio','Equal4 × treatment interaction ratio (95% CI)']):ax.set_xlabel(label)
+    for a,kind,unit in [(axs[3],'OR','odds'),(axs[4],'HR','hazard')]:
+        q=d[d.ratio_type.eq(kind)]
+        ratio_forest(a,q,'HR',[f'{r.endpoint} (n={r.n})' for r in q.itertuples()],color=C[3],symbol=kind)
+        a.set_xlabel(f'CheckMate 025 interaction {unit} ratio (95% CI)')
+    for ax,label in zip(axs,['Avelumab + axitinib vs sunitinib PFS hazard ratio','JAVELIN treatment-interaction hazard ratio','Mitoxy × treatment interaction hazard ratio']):
+        ax.set_xlabel(label+' (95% CI)')
     finish(fig,'7',{'JAVELIN':str(root.relative_to(ROOT)),'CheckMate':'results/CheckMate025/interaction_models.csv','source':'Motzer 2020 publisher workbook; recalculated models'})
 
 def ratio_forest(ax,d,value,labels,color=C[0],symbol='HR',colors=None):
@@ -90,9 +120,18 @@ def ratio_forest(ax,d,value,labels,color=C[0],symbol='HR',colors=None):
 
 
 def immune_context():
-    from scipy.stats import kruskal
+    from .reproduction_plots import embedding_panel
     from statsmodels.stats.multitest import multipletests
-    style();fig,axs=plt.subplots(3,2,figsize=(13,13),layout='constrained');ax=axs.flat
+    style()
+    fig=plt.figure(figsize=(14,19),layout='constrained')
+    gs=fig.add_gridspec(4,2,height_ratios=[1.2,.94,1.08,1.6])
+    panels=[fig.add_subplot(gs[i,j]) for i in range(4) for j in range(2)]
+    coords=pd.read_csv(ROOT/'results/GSE159115/UMAP_coordinates_scores.csv.gz')
+    for a,col in zip(panels,['anno','Equal4']):
+        embedding_panel(a,coords,col)
+    for item in panels[0].get_legend().get_texts():
+        item.set_fontsize(9)
+    ax=panels[2:6]
     d=pd.read_csv(ROOT/'results/GSE159115/patient_celltype_scores.csv')
     w=d.pivot(index='patient',columns='cell_type',values='Equal4')[['Tumor','Macro']].dropna()
     for _,r in w.iterrows():ax[0].plot([0,1],r,color='#B7C1CB',lw=.8,zorder=1)
@@ -104,14 +143,30 @@ def immune_context():
         w=d.pivot(index='patient',columns='cell_type',values=g+'_log2CPM1')[['Macro','Tumor']].dropna();diffs.append(w.Macro-w.Tumor);ps.append(exact_signed_rank(w.Macro,w.Tumor))
     qs=multipletests([tests.loc['Equal4','p']]+ps,method='fdr_bh')[1][1:]
     for i,(g,v,p,q) in enumerate(zip(genes,diffs,ps,qs)):
-        ax[1].scatter(i+np.linspace(-.10,.10,len(v)),v,color=C[0],s=22,alpha=.9)
-        ax[1].plot([i-.18,i+.18],[v.mean()]*2,color=C[4],lw=1.5)
-        ax[1].text(i,v.max()+.25,f'P={p:.3f}\nq={q:.3f}',ha='center',fontsize=7)
+        ax[1].scatter(np.repeat(i,len(v)),v,color=C[0],s=22,alpha=.9)
+        ax[1].plot([i-.18,i+.18],[v.median()]*2,color=C[4],lw=1.5)
+        ax[1].text(i,v.max()+.25,f'P={p:.3f}\nq={q:.3f}',ha='center',fontsize=8.5)
     ax[1].set(xticks=range(4),xticklabels=genes,ylabel='Macrophage − tumor log2(CPM+1)');ax[1].margins(y=.25);ax[1].axhline(0,color='#AAB5C1',ls='--',lw=.8)
     d=pd.read_csv(ROOT/'results/immune/TCGA_immune_models.csv')
     labels={'base':'Base model','relative_macrophage':'+ Relative macrophage','tissue_macrophage':'+ Tissue-scaled macrophage','eight_tissue_proxies':'+ Eight tissue-scaled\nimmune proxies','purity':'+ Purity','relative_macrophage_plus_purity':'+ Relative macrophage\n+ purity','tissue_macrophage_plus_purity':'+ Tissue-scaled macrophage\n+ purity'}
     for a,sel,title,color in [(ax[2],~d.model.str.startswith('myeloid_'),'Grade coefficient (95% CI)',C[0]),(ax[3],d.model.str.startswith('myeloid_'),'MYD88/TNF/TLR2/TLR4\ncoefficient (95% CI)',C[1])]:
         q=d[sel];forest(a,q,[f"{labels.get(r.model.removeprefix('myeloid_'),r.model)} (n={r.n})" for r in q.itertuples()],color=color,xlabel=title)
+    interaction_panels(ROOT/'results/LIANA',panels[6],panels[7],hatch=True)
+    for a in [*ax[2:], *panels[6:]]:
+        a.tick_params(axis='y',labelsize=9)
+        for item in a.texts:
+            item.set_fontsize(8.5)
+    for item in panels[7].get_legend().get_texts():
+        item.set_fontsize(8.5)
+    finish(fig,'6',{'cellular':'results/GSE159115','immune':'results/immune',
+                    'interactions':'results/LIANA/main and results/LIANA/umi_adjusted'})
+
+
+def javelin_supplement():
+    from scipy.stats import kruskal
+    style()
+    fig,axes=plt.subplots(1,2,figsize=(12,4.8),layout='constrained')
+    ax={4:axes[0],5:axes[1]}
     j=pd.read_csv(ROOT/'results/JAVELIN/analysis_patients.csv');groups=['m1','m2','m3','m4','Other'];data=[j.loc[j.tcga_cluster.eq(g),'Equal4_mean_gene_z'].dropna().values for g in groups]
     v=ax[4].violinplot(data,positions=range(5),showextrema=False,showmedians=True)
     for body,color in zip(v['bodies'],['#A5C7DC','#5288B4','#EBA546','#72B568','#AAAAAA']):body.set_facecolor(color);body.set_edgecolor('white');body.set_alpha(.9)
@@ -120,7 +175,7 @@ def immune_context():
     d=pd.read_csv(ROOT/'results/JAVELIN/context_correlations.csv');d=d[d.comparison.ne('Myeloid trigger')]
     labels={'TEFF':'T-effector','MCDERMOTT_MYELOID':'Myeloid inflammation','ANGIO':'Angiogenesis'}
     forest(ax[5],d,d.comparison.map(labels),value='rho',symbol='ρ',color=C[3],xlabel='Spearman correlation with Equal4 (95% CI)')
-    finish(fig,'6',{'cellular':'results/GSE159115','immune':'results/immune','JAVELIN':'results/JAVELIN'})
+    finish(fig,'S10',{'JAVELIN':'results/JAVELIN'})
 
 
 def clinical_survival():
@@ -169,11 +224,11 @@ def spatial():
             a=axs[i,j];background,scale=tissue[name];factor=scale['tissue_hires_scalef'];a.imshow(background,alpha=.60)
             im=a.scatter(d.pxl_col*factor,d.pxl_row*factor,c=d[col],s=5,cmap='coolwarm',norm=TwoSlopeNorm(vmin=-lim,vcenter=0,vmax=lim),alpha=.70,linewidths=0,rasterized=True)
             a.set_aspect('equal');a.axis('off');fig.colorbar(im,ax=a,shrink=.85,label=name+' / '+col,extend='both')
-    q=pd.read_csv(root/'definition_ranges.csv');q=q[q.family.eq('grid')].rename(columns={'median_rho':'beta','q025':'ci_low','q975':'ci_high'});forest(axs[2,0],q,q['sample'].tolist(),symbol='ρ',colors=C[:2],xlabel='Spearman ρ (95% definition range)')
-    old=pd.read_csv(root/'archived_summary.csv');new=pd.read_csv(root/'hypoxia_coupling.csv');new=new[new.k.eq(6)];rows=[]
+    q=pd.read_csv(root/'definition_ranges.csv');q=q[q.family.eq('grid')].rename(columns={'median_rho':'beta','q025':'ci_low','q975':'ci_high'});forest(axs[2,0],q,q['sample'].tolist(),symbol='ρ',colors=C[:2],digits=3,xlabel='Spearman ρ (95% definition range)')
+    old=pd.read_csv(root/'revised_epithelial.csv');new=pd.read_csv(root/'hypoxia_coupling.csv');new=new[new.k.eq(6)];rows=[]
     for name in ['T1','T7']:
-        for label,d in [('Archived epithelial',old),('Hypoxia targets',new)]:
-            r=d[d['sample'].eq(name)].iloc[0];rows.append([name+' / '+label,f'{int(r.n_tumor)} / {int(r.n_myeloid)}',f'{r.rho:.3f}',ptext(r.p_two_sided)])
+        for label,d in [('Revised epithelial',old),('Hypoxia targets',new)]:
+            r=d[d['sample'].eq(name)].iloc[0];rows.append([name+' / '+label,f'{int(r.n_tumor)} / {int(r.n_myeloid)}',f'{r.rho:.3f}',f'{r.p_two_sided:.4f}' if r.p_two_sided < .01 else ptext(r.p_two_sided)])
     a=axs[2,1];a.axis('off');table=a.table(cellText=rows,colLabels=['Tumor / definition','Tumor / myeloid','ρ','Permutation P'],colWidths=[.41,.24,.11,.24],loc='center',cellLoc='left');table.auto_set_font_size(False);table.set_fontsize(7);table.scale(1,1.7)
     for (i,j),cell in table.get_celld().items():cell.set_edgecolor('white');cell.set_facecolor('#F0F5F7' if i%2 else 'white');cell.set_text_props(color=C[4],weight='bold' if i==0 else 'normal')
-    finish(fig,'S6',{'tables':'results/GSE210041','tissue':'data/raw/GSE210041/*_spatial.tar.gz','panel_F':'Archived epithelial versus documented hypoxia-target definition; six nearest myeloid spots'})
+    finish(fig,'S6',{'tables':'results/GSE210041','tissue':'data/raw/GSE210041/*_spatial.tar.gz','panel_F':'Revised epithelial versus documented hypoxia-target definition; six nearest myeloid spots'})

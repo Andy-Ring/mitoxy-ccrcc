@@ -48,15 +48,26 @@ def predict(newlog2):  # newlog2: genes x samples, log2(expr+1), rows in xn orde
 
 
 def benchmark(calls):
-    """Extract the fixed publisher DOC table's ASCII table-cell records.
-
-    This is deliberately restricted to the checksum-locked source document;
-    the record count, unique identifiers and probability columns are validated.
-    """
-    import re
-    raw=(D/'Brooks2014_TableS3.doc').read_bytes().decode('latin1')
-    pattern=r'(TCGA-[A-Z0-9]{2}-[A-Z0-9]{4})\x07([0-9.Ee+-]+)\x07([0-9.Ee+-]+)\x07(cc[AB])\x07'
-    ref=pd.DataFrame(re.findall(pattern,raw),columns=['patient','pA','pB','published_class'])
+    """Compare recomputed classifications to published calls and probabilities."""
+    import json, re
+    from .data import check_source
+    sources = json.loads((ROOT/'config/public_sources.json').read_text())
+    src, = [x for x in sources if x.get('role') == 'published_TCGA_reference_calls']
+    table = ROOT / src['published_extract']
+    check_source(table, {'sha256': src['extract_sha256']})
+    ref = pd.read_csv(table)
+    # If a publisher document is also present, require exact agreement of the reference fields.
+    doc = ROOT/'data/raw'/src['path']
+    if doc.exists():
+        check_source(doc, src)
+        pattern = r'(TCGA-[A-Z0-9]{2}-[A-Z0-9]{4})\x07([0-9.Ee+-]+)\x07([0-9.Ee+-]+)\x07(cc[AB])\x07'
+        raw = re.findall(pattern, doc.read_bytes().decode('latin1'))
+        extracted = pd.DataFrame(raw, columns=['patient','pA','pB','published_class'])
+        extracted[['pA','pB']] = extracted[['pA','pB']].astype(float)
+        pd.testing.assert_frame_equal(ref, extracted.sort_values('patient').reset_index(drop=True),
+                                      rtol=1e-12, atol=1e-15)
+    if not ref.published_class.isin(['ccA','ccB']).all() or ref.patient.isna().any():
+        raise ValueError('Invalid published class or case ID')
     if len(ref)!=380 or ref.patient.duplicated().any():raise ValueError('Published ClearCode34 table extraction is incomplete or ambiguous')
     ref[['pA','pB']]=ref[['pA','pB']].astype(float)
     if not np.allclose(ref.pA+ref.pB,1,atol=.002):raise ValueError('Invalid published posterior probabilities')

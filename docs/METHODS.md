@@ -2,11 +2,11 @@
 
 ## General conventions
 
-The patient is the inferential unit for human cohort analyses. Raw UMI counts, published expression matrices, study clinical workbooks, and author annotations are acquired from the public sources in `config/public_sources.json`. Every fixed file has a SHA-256 checksum. The GDC clinical API request and response are preserved; only explicitly primary diagnoses are used. Missing values are not filled with manuscript estimates. Models use complete cases and report sample sizes.
+The patient is the inferential unit for human cohort analyses. Raw UMI counts, published expression matrices, study clinical workbooks, and author annotations are acquired from the public sources in `config/public_sources.json`. Every fixed file has a SHA-256 checksum. The repository includes the clinical fields used from GDC release 46.0 and the request metadata. Grade, stage and age at diagnosis use explicitly primary diagnoses. Missing values are not filled with manuscript estimates. Models use complete cases and report sample sizes.
 
 The four genes are BAK1, BAX, BID, and SLC7A11. Gene standardization generally uses population SD (`ddof=0`). Equal4 is an equal-weight mean of gene z scores, with a further patient-score standardization where a model reports effects per score SD. Core3 excludes SLC7A11. The main author-label cellular analysis uses sample SD (`ddof=1`) across eligible pseudobulks; the population-SD sensitivity is exported separately. Do not equate a mean gene-z unit with a subsequently standardized score SD.
 
-Continuous/ordinal outcomes use OLS with HC3 covariance and normal-reference inference unless explicitly labelled otherwise. TCGA immune-proxy models use HC3 covariance with residual-degrees-of-freedom t inference. Binary outcomes use logistic regression; survival uses Cox models with Breslow ties. Confidence limits for Spearman correlations use a descriptive Fisher-z approximation. BH corrections are applied within the families indicated by each output table and implementation.
+Continuous/ordinal outcomes use OLS with HC3 covariance and normal-reference inference unless explicitly labelled otherwise. TCGA immune-proxy models use HC3 covariance with residual-degrees-of-freedom t inference. Binary outcomes use logistic regression. Cox models use Efron ties in TCGA-KIRC and E-MTAB-1980 and Breslow ties in JAVELIN Renal 101 and CheckMate 025. Confidence limits for Spearman correlations use a descriptive Fisher-z approximation. BH corrections are applied within the families indicated by each output table and implementation.
 
 ## Source experiment
 
@@ -16,7 +16,7 @@ PyDESeq2 fits the reconstructed differential-expression models. Six contrasts an
 
 ## Bulk cohorts and clinical models
 
-TCGA uses the public Xena HiSeqV2 log-expression matrix, GDC primary-cancer clinical data, and published ABSOLUTE purity. Global PC1 is calculated from standardized expression of the 5,000 most variable genes. The primary comparator models adjust for age, sex, purity, and PC1. The ClearCode34 implementation uses the authors' public training matrix, median factors, sample-wise R-style scaling, and threshold-zero nearest-centroid prediction; predicted labels are exported. A strict parser extracts all 380 reference calls and posterior probabilities from the checksum-locked Brooks publisher Table S3 DOC file; agreement and score-by-class summaries are recomputed.
+TCGA uses the public Xena HiSeqV2 log-expression matrix, GDC primary-cancer clinical data, and published ABSOLUTE purity. Global PC1 is calculated from standardized expression of the 5,000 most variable genes. The primary comparator models adjust for age, sex, purity, and PC1. The main ClearCode34 adjustment includes PC1, with an additional model replacing PC1 with subtype. Immune-subtype models omit PC1. The ClearCode34 implementation uses the authors' public training matrix, median factors, sample-wise R-style scaling, and threshold-zero nearest-centroid prediction; predicted labels are exported. The benchmark uses the 380 published calls and posterior probabilities extracted from Brooks Table S3. The stored input is checksum-locked and checked against the original publisher DOC when present. Agreement and score-by-class summaries are recomputed.
 
 CPTAC uses LinkedOmics log2-FPKM and proteome matrices and the Clark 2019 publisher Table S1. The histology-defined clear-cell cohort has 103 cases. Published age bins are represented by their lower bound; this approximation is explicit in model column names. Primary clinical models adjust for age and sex.
 
@@ -44,7 +44,7 @@ The UMAP is calculated from public counts using the parameters exported in `resu
 
 GSE210041 counts are normalized to 10,000 per spot, log1p transformed, and gene standardized per slide. Equal4 and neighboring MYD88/TNF/TLR2/TLR4 scores are compared using six nearest myeloid-enriched spots and compartment-preserving permutations. All marker panels, thresholds, seeds and attempted definitions are exported.
 
-Figure S6F compares the recoverable archived epithelial-marker definition with the explicitly specified hypoxia-target definition. It does not reconstruct the undocumented submitted marker definition. Grid intervals describe variation across 1,512 definitions per tumor, not confidence intervals. For random marker families, both attempted and evaluable counts are reported; undefined/undersized compartments are not assigned artificial correlations.
+Figure S6F compares the revised epithelial definition selected during exploratory analysis with the explicitly specified hypoxia-target definition. It does not reconstruct the undocumented submitted marker definition. Grid intervals describe variation across 1,512 definitions per tumor, not confidence intervals. For random marker families, both attempted and evaluable counts are reported; undefined/undersized compartments are not assigned artificial correlations.
 
 ## Protein and phosphosite analyses
 
@@ -59,3 +59,13 @@ Kinase substrate analysis uses checksum-locked OmniPath phosphorylation edges an
 JAVELIN uses the publisher's clinical and log2-TPM workbook. PFS events are `1 − PFS_P_CNSR`, according to the released censoring convention. The submitted subgroup and formal interaction specifications are retained; supplementary within-arm models use age, sex, PD-L1 and pooled score scaling/cutoff. Cluster-adjusted models exclude missing cluster labels and retain the observed `Other` category explicitly. The nine-score interaction family is exported in full.
 
 CheckMate uses exact canonicalized identifiers and the released CM-025 RNA/clinical intersection. Its released `OS_CNSR`/`PFS_CNSR` fields are interpreted according to the study-specific event convention implemented and documented in `checkmate.py`, rather than assuming the JAVELIN convention. Continuous and within-arm-median models, pooled-median sensitivities, all 24 score-by-treatment tests, and declared FDR families are exported.
+
+## Second-revision specifications
+
+See [R2 analysis notes](R2.md) for the four clinical ordinal models, proportional-odds diagnostics, joint component models, scale-matched evolution analysis, and provenance of Supplementary Table S4. The grade models use the clinical expression reference unless the label identifies a sensitivity. Main Figure 5 combines the clinical log scale with the earlier raw-TPM analysis. Figure S9 retains the regional panels.
+
+## Follow-up and influence diagnostics
+
+For TCGA overall survival, a recorded death requires a valid day of death. Living patients are censored at the latest nonnegative day reported in a primary diagnosis or follow-up record. The primary analysis requires positive time. S4.07 compares this rule with the earlier diagnosis-only analysis, a restriction to diagnosis or last-contact records, and inclusion of day-zero records at half a day. The fully adjusted model adds numeric grade and stage to age and sex. The score reference is fixed before exclusions. These analyses are exploratory.
+
+Figure 4 uses raw TPM. S4.08 fits grade models for SLC7A11 and Equal4 separately, each adjusted for age and purity on the same patients, using TPM and log2(TPM+1). Leverage, Cook’s distance and leave-one-out estimates use the original cohort scaling. No observation is removed from the reported full fits.

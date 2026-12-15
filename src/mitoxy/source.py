@@ -49,6 +49,7 @@ def differential_expression():
        design='five independent groups, no pairing or inferred batches',contrasts=CONTRASTS),indent=2)+'\n')
 
 def pathways():
+    import gc
     import gseapy
     definitions={}
     for line in (ROOT/'config/genesets/enrichment_mouse.gmt').read_text().splitlines():
@@ -65,4 +66,7 @@ def pathways():
                 outdir=None,verbose=False)
             table=fit.res2d.assign(contrast=contrast,exclude_core=exclude)
             table.to_csv(out/f'GSEA_{contrast}_exclude_core_{exclude}.csv',index=False);rows.append(table)
+            # Keep the small summary, release permutation arrays before the next contrast.
+            del fit
+            gc.collect()
     pd.concat(rows,ignore_index=True).to_csv(out/'GSEA_all.csv',index=False)

@@ -3,285 +3,165 @@
   "base_commit": "fce9ade29ef6de731407a7fcf14098f30a272cd3",
   "files": [
     {
-      "path": "src/mitoxy/__init__.py",
-      "sha256": "360f0e98e60fcf978a5bed0e6cd9c548bf6831329c9e07795f87f90088835b6b",
-      "origin": "previously assembled revision code, adapted where needed",
-      "bundle": "Mitoxy_Public_Data_Reproduction_Working_Copy_2026-11-23.zip",
-      "source_path": "src/mitoxy/__init__.py",
-      "source_sha256": "360f0e98e60fcf978a5bed0e6cd9c548bf6831329c9e07795f87f90088835b6b"
-    },
-    {
-      "path": "src/mitoxy/analysis.py",
-      "sha256": "6ad7b547e20dcea3b23a704835c8696fc615bf3989321dc1e383bf897f85128e",
-      "origin": "previously assembled revision code, adapted where needed",
-      "bundle": "Mitoxy_Public_Data_Reproduction_Working_Copy_2026-11-23.zip",
-      "source_path": "src/mitoxy/analysis.py",
-      "source_sha256": "6bbe5a90f57f8fecad66e8efe21e6dc1bc3f74efae5fb1cccc3066aeacbfc7cd"
-    },
-    {
-      "path": "src/mitoxy/bulk.py",
-      "sha256": "c24f162d6d7e41dd56aec034923d474d03b92046a830a4a28ae6f68e1125d50e",
-      "origin": "generated for this repository build",
-      "date": "2026-11-23",
-      "adaptation": "Updated for the integrated public-data workflow; retained estimates are not used as computational inputs."
-    },
-    {
-      "path": "src/mitoxy/cellular.py",
-      "sha256": "e97e5a53d990fe8437933c38e2275acfee31064ac32c043b6f51ffcff395251c",
-      "origin": "previously assembled revision code, adapted where needed",
-      "bundle": "Mitoxy_Public_Data_Reproduction_Working_Copy_2026-11-23.zip",
-      "source_path": "src/mitoxy/cellular.py",
-      "source_sha256": "bbd2d3c70248321473bc1a628cb7eba95625ab440ab9cdc5ba9c2978a7d51443",
-      "adaptation": "Updated for the integrated public-data workflow; retained estimates are not used as computational inputs."
-    },
-    {
-      "path": "src/mitoxy/checkmate.py",
-      "sha256": "3e185d7c1aaaf141cad13e59b188d6bf35452c66bbf44e9dbfb4a49d0009a994",
-      "origin": "previously assembled revision code, adapted where needed",
-      "bundle": "Mitoxy_Public_Data_Reproduction_Working_Copy_2026-11-23.zip",
-      "source_path": "src/mitoxy/checkmate.py",
-      "source_sha256": "3e185d7c1aaaf141cad13e59b188d6bf35452c66bbf44e9dbfb4a49d0009a994"
-    },
-    {
-      "path": "src/mitoxy/clearcode.py",
+      "path": "config/GSE159115_sample_metadata.json",
       "origin": "generated for the public-data reconstruction",
       "date": "2026-11-23",
-      "sha256": "7b111bdedd2e4c98c6e7eae49cf8c178a4a4d5c08301afc7057ca4786f5cdbde",
-      "method_lineage": [
-        "PI supplied clearcode34_tcga.py",
-        "published KidneyCancerSubtypes algorithm",
-        "generated publisher reference-table parser"
-      ]
+      "sha256": "fedb5d375d4aff0da38c05a9261da3d621ce26c85de48d042a958a186056853f"
     },
     {
-      "path": "src/mitoxy/clinical.py",
-      "sha256": "92a50c98aaaceaf0062f52ad889f8c7b492532dda13ad381683bc52b10fbb1ea",
-      "origin": "generated for this repository build",
-      "date": "2026-11-23",
-      "adaptation": "Updated for the integrated public-data workflow; retained estimates are not used as computational inputs."
-    },
-    {
-      "path": "src/mitoxy/data.py",
-      "sha256": "c6453577289c231b7060ee435b331c9b8a0a545a794a9163b628fb77d2acadb4",
-      "origin": "previously assembled revision code, adapted where needed",
-      "bundle": "Mitoxy_Public_Data_Reproduction_Working_Copy_2026-11-23.zip",
-      "source_path": "src/mitoxy/data.py",
-      "source_sha256": "0aaa50f6ff40308ff567b15a9ea1381ae0f9533839aedd80a2b24bb113698815"
-    },
-    {
-      "path": "src/mitoxy/deconvolution.py",
+      "path": "config/GSE210041_sample_metadata.json",
       "origin": "generated for the public-data reconstruction",
       "date": "2026-11-23",
-      "sha256": "a5997a556899d07c713036d2b1b4eae13f46d334bd4dd2b50cc3dd940fe0fd72",
-      "method_lineage": [
-        "PI supplied revision_immune.py and revision_additional.py",
-        "generated public Xena TPM input builder"
-      ]
+      "sha256": "9b4855876d0cf053803cb7da95b78bfc4ebc7ef6a738594ad9a5935a457b28df"
     },
     {
-      "path": "src/mitoxy/evolution.py",
-      "sha256": "386f950ddc9950bc9d4d9e9bab44ad94ecc6210cc493096d22a73c7f7bad38f1",
-      "origin": "generated for this repository build",
-      "date": "2026-11-23",
-      "adaptation": "Updated for the integrated public-data workflow; retained estimates are not used as computational inputs."
-    },
-    {
-      "path": "src/mitoxy/extensions.py",
+      "path": "config/GSE235046_samples.csv",
       "origin": "generated for the public-data reconstruction",
       "date": "2026-11-23",
-      "sha256": "ed5d301b673dab8a68ec98de646acdd049e504c0b4d554721a2aebce7b826b5e",
-      "method_lineage": [
-        "PI supplied javelin_cptac_coupling_and_45gene.py",
-        "PI supplied TCGA_leave_one_gene_out.py",
-        "PI supplied score45_models.py",
-        "generated public-input adaptations"
-      ]
+      "sha256": "bfa93d5cb6bc8cb5d9ef098f4272ebf1ce28423521c1e9b51fdfc712bf521807"
     },
     {
-      "path": "src/mitoxy/figures.py",
-      "sha256": "d9014be1f98fb87311adf307e0c31a50566af995d89a51fade978781666f103e",
-      "origin": "generated for this repository build",
-      "date": "2026-11-23",
-      "adaptation": "Updated for the integrated public-data workflow; retained estimates are not used as computational inputs."
-    },
-    {
-      "path": "src/mitoxy/immune.py",
+      "path": "config/base_repository.json",
       "origin": "generated for the public-data reconstruction",
       "date": "2026-11-23",
-      "sha256": "0257243c1fb7b2ca22b8c521182d4b05709a11b0c9a81bd666e68e1d9526fc4e",
-      "method_lineage": [
-        "PI supplied reconcile_tcga_immune.py",
-        "generated GDC PanImmune input joins"
-      ],
-      "adaptation": "Updated for the integrated public-data workflow; retained estimates are not used as computational inputs."
+      "sha256": "072d48ccaa5be7dadf66c6e81403aa3e78f2cbb100a3938e885851a23198df53"
     },
     {
-      "path": "src/mitoxy/input_qc.py",
-      "sha256": "30a8bf6104e59bf73585953a934e63f89ed28bd8ecc4bff0d0acd1695ec9502b",
-      "origin": "previously assembled revision code, adapted where needed",
-      "bundle": "Mitoxy_Public_Data_Reproduction_Working_Copy_2026-11-23.zip",
-      "source_path": "src/mitoxy/input_qc.py",
-      "source_sha256": "30a8bf6104e59bf73585953a934e63f89ed28bd8ecc4bff0d0acd1695ec9502b"
+      "path": "config/clinical/Brooks2014_TableS3_reference.csv",
+      "origin": "Second revision or clean-run verification",
+      "sha256": "6965163fb82c7b522bc31bb9dbb27ba7c24c02ad862787980944cc369b723bd5"
     },
     {
-      "path": "src/mitoxy/notebooks.py",
-      "sha256": "2949ad6805d2a4c424061e2a813e64fdf92c4cc9b41bd05ce2ed37c3ab40ebf8",
-      "origin": "generated for this repository build",
-      "date": "2026-11-23"
+      "path": "config/clinical/TCGA-KIRC_clinical.json",
+      "origin": "Second revision or clean-run verification",
+      "sha256": "3cef8ed674214bb33955f6c06d8ee273686b2f104231b0daf437f9700b8a0f89"
     },
     {
-      "path": "src/mitoxy/pathways.py",
+      "path": "config/clinical/provenance.json",
+      "origin": "Second revision or clean-run verification",
+      "sha256": "08c02a558322843b2a982c1915052d51ac8e9dfc07c8157126ed28fbf608fc38"
+    },
+    {
+      "path": "config/custom_comparators.json",
       "origin": "generated for the public-data reconstruction",
       "date": "2026-11-23",
-      "sha256": "5ea45e8a9d7ffd99664a91b9434906ae769a80f7910c20e8edfdfc921277d61d",
-      "method_lineage": [
-        "PI supplied competitive_gsea_adjusted.py",
-        "PI supplied proliferation_and_permutations.py",
-        "generated public-input adapters"
-      ],
-      "adaptation": "Updated for the integrated public-data workflow; retained estimates are not used as computational inputs."
+      "sha256": "5600fd4da61b953ca99c84b3b7b27dffb89d942b46844e07652ec20e77f3107b"
     },
     {
-      "path": "src/mitoxy/proteomics.py",
+      "path": "config/figure8_illustrations.png",
+      "origin": "2D conceptual illustrations generated with OpenAI ChatGPT image generation. No specimen imagery.",
+      "sha256": "19867d5faad4fc6bcdba5e6c4312200c616e092a2de903f99b8048c465dfdf9a",
+      "before_2D_figure8_sha256": "892434669524948c0b5c392900bfe3464cbe819a19a20c0f6d47e04f4fac5e38"
+    },
+    {
+      "path": "config/genesets/comparators_human.gmt",
       "origin": "generated for the public-data reconstruction",
       "date": "2026-11-23",
-      "sha256": "6ab331386bb9697456ad18e272cf852a888e8f950183781ee38e281064dd9c8e",
-      "method_lineage": [
-        "PI supplied revision_extended.py kinase routine",
-        "public CPTAC package data conventions",
-        "generated sequence-verified layer analyses"
-      ]
+      "sha256": "0eed0f4592830cf90acd6597c32af68eeab1d2eb1b2ddcec5a4cd409377ae3cf"
     },
     {
-      "path": "src/mitoxy/recovered_inputs.py",
-      "sha256": "c24d05e8c78ca5e27d90ef708850c7cc459e958b3e835309ef644cfe710f2780",
-      "origin": "previously assembled revision code, adapted where needed",
-      "bundle": "Mitoxy_Public_Data_Reproduction_Working_Copy_2026-11-23.zip",
-      "source_path": "src/mitoxy/recovered_inputs.py",
-      "source_sha256": "a5aca82fa2834775107fc1d7b107f7cb5d7e46ae62188bd850736712b8f44577"
-    },
-    {
-      "path": "src/mitoxy/reproduction_plots.py",
-      "sha256": "174bc9471ab561e7ebf7aac714f60207a614aa5969aa3d9cfe33a55dac090dbe",
-      "origin": "previously assembled revision code, adapted where needed",
-      "bundle": "Mitoxy_Public_Data_Reproduction_Working_Copy_2026-11-23.zip",
-      "source_path": "src/mitoxy/reproduction_plots.py",
-      "source_sha256": "c2d253d31ff68143667098bc8d784aea8665c77733c0cbd1c68fa6d9f1f33a55",
-      "adaptation": "Updated for the integrated public-data workflow; retained estimates are not used as computational inputs."
-    },
-    {
-      "path": "src/mitoxy/source.py",
-      "sha256": "210558a7ec0ca1b7d236b80e9123d60cff1e554b50cd2dbef5abfb73abc9c9e9",
-      "origin": "generated for this repository build",
-      "date": "2026-11-23"
-    },
-    {
-      "path": "src/mitoxy/spatial.py",
-      "sha256": "ac5ad51c898a626624d982f1918abb24a6358bb5409a37557dd239108fcaa4a2",
-      "origin": "previously assembled revision code, adapted where needed",
-      "bundle": "Mitoxy_Public_Data_Reproduction_Working_Copy_2026-11-23.zip",
-      "source_path": "src/mitoxy/spatial.py",
-      "source_sha256": "ac5ad51c898a626624d982f1918abb24a6358bb5409a37557dd239108fcaa4a2"
-    },
-    {
-      "path": "src/mitoxy/supplementary_plots.py",
-      "sha256": "d04131af73bd56f2e89730c87fd43e862f148673f35ab611e5a07e5a8bdc115d",
-      "origin": "generated for this repository build",
-      "date": "2026-11-23",
-      "adaptation": "Updated for the integrated public-data workflow; retained estimates are not used as computational inputs."
-    },
-    {
-      "path": "src/mitoxy/supplements.py",
-      "sha256": "1f4d410296b8d85a43c98aac10bb01641e014ac43895507a7345abc1b2cc6043",
-      "origin": "generated for this repository build",
-      "date": "2026-11-23"
-    },
-    {
-      "path": "src/mitoxy/survival.py",
-      "sha256": "b02c9a8cf0c1cdd3c0ed8a09d0b1a9c6981fbd2951e0c4d3c45dcd502a5829d3",
-      "origin": "previously assembled revision code, adapted where needed",
-      "bundle": "Mitoxy_Public_Data_Reproduction_Working_Copy_2026-11-23.zip",
-      "source_path": "src/mitoxy/survival.py",
-      "source_sha256": "b02c9a8cf0c1cdd3c0ed8a09d0b1a9c6981fbd2951e0c4d3c45dcd502a5829d3"
-    },
-    {
-      "path": "src/mitoxy/tenx.py",
-      "sha256": "88cd1262a3bbc0478040a835b5d1315647dcf93038af3e8a06a7f55359a328b7",
-      "origin": "previously assembled revision code, adapted where needed",
-      "bundle": "Mitoxy_Public_Data_Reproduction_Working_Copy_2026-11-23.zip",
-      "source_path": "src/mitoxy/tenx.py",
-      "source_sha256": "88cd1262a3bbc0478040a835b5d1315647dcf93038af3e8a06a7f55359a328b7"
-    },
-    {
-      "path": "src/mitoxy/workflow.py",
-      "sha256": "66870ab3d33a19a04ad226a3cfc2d23ca8a6b7b121a5c90edd5858ce6e641674",
-      "origin": "previously assembled revision code, adapted where needed",
-      "bundle": "Mitoxy_Public_Data_Reproduction_Working_Copy_2026-11-23.zip",
-      "source_path": "src/mitoxy/workflow.py",
-      "source_sha256": "cb87e06f43b43b5eea2b1e9a4b90e4a9315b8be23c69ff1c742b1b3cc8d85048",
-      "adaptation": "Updated for the integrated public-data workflow; retained estimates are not used as computational inputs."
-    },
-    {
-      "path": "scripts/cell_communication/cellchat_confirm.py",
-      "sha256": "255eba9cc8e5d7f633e6be7a2c0931c8b5a513a06afbfeab9673c31d703c0e00",
-      "origin": "previously assembled revision code, adapted where needed",
-      "bundle": "Mitoxy_Public_Data_Reproduction_Working_Copy_2026-11-23.zip",
-      "source_path": "scripts/cell_communication/cellchat_confirm.py",
-      "source_sha256": "255eba9cc8e5d7f633e6be7a2c0931c8b5a513a06afbfeab9673c31d703c0e00"
-    },
-    {
-      "path": "scripts/cell_communication/liana_gse159115.py",
-      "sha256": "f4be96a152622a470374e3ff24197200cb62728a291a5bb8547a7d05750dcb9e",
-      "origin": "previously assembled revision code, adapted where needed",
-      "bundle": "Mitoxy_Public_Data_Reproduction_Working_Copy_2026-11-23.zip",
-      "source_path": "scripts/cell_communication/liana_gse159115.py",
-      "source_sha256": "f4be96a152622a470374e3ff24197200cb62728a291a5bb8547a7d05750dcb9e"
-    },
-    {
-      "path": "scripts/cell_communication/paired_exact.py",
-      "sha256": "6dfa46f0b63f03039b0800b92dc3dc4e923e7a95ad2df3134c612e3b97f7f6c2",
-      "origin": "previously assembled revision code, adapted where needed",
-      "bundle": "Mitoxy_Public_Data_Reproduction_Working_Copy_2026-11-23.zip",
-      "source_path": "scripts/cell_communication/paired_exact.py",
-      "source_sha256": "6dfa46f0b63f03039b0800b92dc3dc4e923e7a95ad2df3134c612e3b97f7f6c2"
-    },
-    {
-      "path": "scripts/export_tables.py",
-      "sha256": "853a527dc8eaa0b9f13c8c71ea55b99794d40c2e67d09f27209909f2b93397a2",
-      "origin": "generated for this repository build",
-      "date": "2026-11-23",
-      "adaptation": "Updated for the integrated public-data workflow; retained estimates are not used as computational inputs."
-    },
-    {
-      "path": "scripts/reproduce.py",
-      "sha256": "36bf811471b11d66e7b41d356c01d03b7fa478b83f6faba6ed1d14e0e5e0f688",
-      "origin": "previously assembled revision code, adapted where needed",
-      "bundle": "Mitoxy_Public_Data_Reproduction_Working_Copy_2026-11-23.zip",
-      "source_path": "scripts/reproduce.py",
-      "source_sha256": "93c913cbac02444673798bb55f4bb4f5f1754c2ec5f62848e4279a60f4f1a0a0"
-    },
-    {
-      "path": "scripts/run_epic.R",
+      "path": "config/genesets/enrichment_human.gmt",
       "origin": "generated for the public-data reconstruction",
       "date": "2026-11-23",
-      "sha256": "1965848badf223b60361831e09070865c1f088c9caf3a9755aa093d156c7dcfc",
-      "method_lineage": [
-        "PI supplied epic_revision.R",
-        "generated versioned-source loader"
-      ]
+      "sha256": "2b5784cf520f55256e301547964dd973416582544b7c6d69d13191dcaa671a5b"
     },
     {
-      "path": "scripts/run_slurm.sh",
-      "sha256": "ee7f6ca10737eabb0275e885d7e41f8ad09198040d7ae2dbc0d04e2eb094e8ff",
-      "origin": "generated for this repository build",
-      "date": "2026-11-23"
+      "path": "config/genesets/enrichment_mouse.gmt",
+      "origin": "generated for the public-data reconstruction",
+      "date": "2026-11-23",
+      "sha256": "179a54861c7978fd73cd7f6528c40b23c77880ea380f837a8f67a3ec78e1550f"
+    },
+    {
+      "path": "config/history/checkmate025_prefigure_masks.csv",
+      "origin": "Second revision or clean-run verification",
+      "sha256": "dad3286923024b2e72139aa3d7f72d636fad16a7a295e3452bf7b01e627ec984"
+    },
+    {
+      "path": "config/history/interim_checkmate.csv",
+      "origin": "Second revision or clean-run verification",
+      "sha256": "c8a140c27e35492dead90035c2f4996f88fffd966cf1a2c450f2784081894be1"
+    },
+    {
+      "path": "config/history/original_checkmate.csv",
+      "origin": "Second revision or clean-run verification",
+      "sha256": "006bbb18da6f8b2e534aa38ce1a201094bdb6e7e1dffc9848dae6cd1bf19a4d3"
+    },
+    {
+      "path": "config/history/original_spatial.csv",
+      "origin": "Second revision or clean-run verification",
+      "sha256": "f55170f3baac3a0ca6c776a3a51cc46c41d07ea8880667e8af7c737a90541f97"
+    },
+    {
+      "path": "config/liana_consensus_1.10.0.csv",
+      "origin": "generated for the public-data reconstruction",
+      "date": "2026-11-23",
+      "sha256": "8066a7737eb95dde061c8f5f99fa89db8d8600c3b4ed17bf08ec91a25e7c1980"
+    },
+    {
+      "path": "config/liana_resource.json",
+      "origin": "generated for the public-data reconstruction",
+      "date": "2026-11-23",
+      "sha256": "b81a7550e369dbaa195c99f46bb3e446dbd0cf4a867b0d4af32e39ab88106027"
+    },
+    {
+      "path": "config/manuscript_outputs.json",
+      "origin": "generated for the public-data reconstruction",
+      "date": "2026-11-23",
+      "sha256": "7808d0e84ea41548faef96110c9aec28d90bfa2ed5cc8838ca49ed0ef97b3b43",
+      "adaptation": "Updated for the integrated public-data workflow; retained estimates are not used as computational inputs.",
+      "previous_sha256": "fc36f08301ab43d898c1731688f086bdb79115fad518114a51363b519d1f187b"
+    },
+    {
+      "path": "config/original_public_source_manifest.csv",
+      "origin": "generated for the public-data reconstruction",
+      "date": "2026-11-23",
+      "sha256": "40606496eb43f3efa164bdb24334065b2694429d02e783e2dbe27be941303e40",
+      "previous_sha256": "b3d6bf945a883b1ad7b29ab0947e0affbab03457c866338fe10cdc8825d2d464"
+    },
+    {
+      "path": "config/phosphosites.json",
+      "origin": "generated for the public-data reconstruction",
+      "date": "2026-11-23",
+      "sha256": "b7a6d041baa0ae9b0b6db98b997e1ca2897257a999d8266f797a8a59229c9e34"
+    },
+    {
+      "path": "config/public_sources.json",
+      "origin": "generated for the public-data reconstruction",
+      "date": "2026-11-23",
+      "sha256": "f57f58ce35da76bc43190eef03fdf69bb53aec3144ae1a2f6ccbd6e46f4b0074",
+      "previous_sha256": "84972744e1b3968eb507b02199e3cf3fc835bc900e3bfab71a5922e7b39c2a5e"
+    },
+    {
+      "path": "config/signature45.json",
+      "origin": "generated for the public-data reconstruction",
+      "date": "2026-11-23",
+      "sha256": "b585c498bc662f66b9bf4c93c9d6c425437989f556de72d6c502bfe035400e02"
+    },
+    {
+      "path": "config/table_sources.json",
+      "origin": "generated for the public-data reconstruction",
+      "date": "2026-11-23",
+      "sha256": "1fe66e54380a0c7e57b9612b1d55a960d51caed36f4056073801f1f15ffb2f59",
+      "adaptation": "Updated for the integrated public-data workflow; retained estimates are not used as computational inputs.",
+      "previous_sha256": "85bf041de37c849b841fe344896375731df719e52b73e46fabe75d393b563d1d"
+    },
+    {
+      "path": "examples/Mitoxy_Example_Input.csv",
+      "origin": "Second revision or clean-run verification",
+      "sha256": "95531e07a881c29bd70f19d8004bc154a90e155a9fd04d36c79b3920c7f034d9"
+    },
+    {
+      "path": "examples/Mitoxy_Example_Output.csv",
+      "origin": "Second revision or clean-run verification",
+      "sha256": "98c55ad2fb3838bc979459b98bd0eac83d85de569ba555d633933e46ff620eb4"
     },
     {
       "path": "notebooks/00_Public_Data.ipynb",
-      "sha256": "307cc4b861a110191653372b5c6436a24a0d65a58709214a888227a27cf3ae86",
+      "sha256": "dc810a4d65dc71dc111b6e59610812be6568eb81a17d5bdb1d9eb43c08db7d1f",
       "origin": "generated for this repository build",
       "date": "2026-11-23",
-      "adaptation": "Updated for the integrated public-data workflow; retained estimates are not used as computational inputs."
+      "adaptation": "Updated for the integrated public-data workflow; retained estimates are not used as computational inputs.",
+      "previous_sha256": "307cc4b861a110191653372b5c6436a24a0d65a58709214a888227a27cf3ae86"
     },
     {
       "path": "notebooks/01_Source_Experiment.ipynb",
@@ -349,16 +229,18 @@
       "path": "notebooks/10_All_Outputs.ipynb",
       "origin": "generated for the public-data reconstruction",
       "date": "2026-11-23",
-      "sha256": "59bc5f8557bfbfdb20a3b8e944341da5d153e04f898d4915f00dff60a7d73334"
+      "sha256": "80f17bea05c19cca2fe4c347cac14c1bb00e886a7f961db372a2c1efd20b44dd",
+      "previous_sha256": "59bc5f8557bfbfdb20a3b8e944341da5d153e04f898d4915f00dff60a7d73334"
     },
     {
       "path": "notebooks/cohorts/clinical/analysis.ipynb",
-      "sha256": "cf65d820f675df4abd45cae2c54ddd1c948afb020b3991adc389aafb6cf16f19",
+      "sha256": "33e7f5347b69574a2d9cc6447075ab6109fcdd05a0180aa8d9b9447a900e9dd2",
       "origin": "submitted repository, adapted to portable execution",
       "repository": "https://github.com/Andy-Ring/mitoxy-ccrcc",
       "commit": "fce9ade29ef6de731407a7fcf14098f30a272cd3",
       "source_path": "notebooks/Figure_1/01_Figure1_Analysis.ipynb",
-      "adaptation": "Updated for the integrated public-data workflow; retained estimates are not used as computational inputs."
+      "adaptation": "Updated for the integrated public-data workflow; retained estimates are not used as computational inputs.",
+      "previous_sha256": "cf65d820f675df4abd45cae2c54ddd1c948afb020b3991adc389aafb6cf16f19"
     },
     {
       "path": "notebooks/cohorts/evolution/analysis.ipynb",
@@ -379,22 +261,29 @@
       "adaptation": "Updated for the integrated public-data workflow; retained estimates are not used as computational inputs."
     },
     {
+      "path": "notebooks/cohorts/round2_revision/analysis.ipynb",
+      "origin": "Second revision or clean-run verification",
+      "sha256": "58e965d7d6eb726380f48c1a78438d8de90fb22086de0f772e43f26481ea1bd2"
+    },
+    {
       "path": "notebooks/cohorts/source/analysis.ipynb",
-      "sha256": "6bab6a96c3323affd5f6685cf3c8f8519dbfcbb85e53776bc22623a8599a3adc",
+      "sha256": "4f239282aaa738ccf777cefd7d3accf5cc09a7783d26fe6a8211fc024827a169",
       "origin": "submitted repository, adapted to portable execution",
       "repository": "https://github.com/Andy-Ring/mitoxy-ccrcc",
       "commit": "fce9ade29ef6de731407a7fcf14098f30a272cd3",
       "source_path": "notebooks/Figure_7/01_Figure7_Analysis.ipynb",
-      "adaptation": "Updated for the integrated public-data workflow; retained estimates are not used as computational inputs."
+      "adaptation": "Updated for the integrated public-data workflow; retained estimates are not used as computational inputs.",
+      "previous_sha256": "6bab6a96c3323affd5f6685cf3c8f8519dbfcbb85e53776bc22623a8599a3adc"
     },
     {
       "path": "notebooks/cohorts/survival/analysis.ipynb",
-      "sha256": "12a88da44ca6d997eb6b592577cf44fd9c47ace2b807a28e8c414495fc44c58d",
+      "sha256": "7ded99c424db48ff2b56c8855dc7349c88f47f7e6ba76896c126d6e6c8a161ee",
       "origin": "submitted repository, adapted to portable execution",
       "repository": "https://github.com/Andy-Ring/mitoxy-ccrcc",
       "commit": "fce9ade29ef6de731407a7fcf14098f30a272cd3",
       "source_path": "notebooks/Figure_S1/S1_Clinical_Survival_Analysis.ipynb",
-      "adaptation": "Updated for the integrated public-data workflow; retained estimates are not used as computational inputs."
+      "adaptation": "Updated for the integrated public-data workflow; retained estimates are not used as computational inputs.",
+      "previous_sha256": "12a88da44ca6d997eb6b592577cf44fd9c47ace2b807a28e8c414495fc44c58d"
     },
     {
       "path": "notebooks/cohorts/tcga/analysis.ipynb",
@@ -407,21 +296,448 @@
     },
     {
       "path": "notebooks/cohorts/trials/analysis.ipynb",
-      "sha256": "d71040e7432152674cc459dccbbb4fa20e42f1c202fb6fa6b10086c81cf6b4fc",
+      "sha256": "7a93ef1b8913e58aab5257375b00bc660c7800d630136febc91131ff49eaf531",
       "origin": "submitted repository, adapted to portable execution",
       "repository": "https://github.com/Andy-Ring/mitoxy-ccrcc",
       "commit": "fce9ade29ef6de731407a7fcf14098f30a272cd3",
       "source_path": "notebooks/Figure_6/01_Figure6_Analysis.ipynb",
-      "adaptation": "Updated for the integrated public-data workflow; retained estimates are not used as computational inputs."
+      "adaptation": "Updated for the integrated public-data workflow; retained estimates are not used as computational inputs.",
+      "previous_sha256": "d71040e7432152674cc459dccbbb4fa20e42f1c202fb6fa6b10086c81cf6b4fc"
+    },
+    {
+      "path": "notebooks/examples/score_samples.ipynb",
+      "origin": "Second revision or clean-run verification",
+      "sha256": "06124df31cfc4c63bb339c878756b8aace5202a35cd0125929230770d949f497"
+    },
+    {
+      "path": "notebooks/figures/figure1.ipynb",
+      "origin": "Second revision or clean-run verification",
+      "sha256": "d9fc1c551543fda635f5850767db2ac772936defad01594dbeda181916bc2a1c"
     },
     {
       "path": "notebooks/figures/figure2.ipynb",
-      "sha256": "1a3d077162bb23d5d219106597780df4e503ac2060f861ab7295d6edb0f66f41",
+      "sha256": "14fdb01529e90f9c27057ce274fe7d21d2780f0fa16e3cab1266c557df4d38f1",
       "origin": "submitted repository, adapted",
       "repository": "https://github.com/Andy-Ring/mitoxy-ccrcc",
       "commit": "fce9ade29ef6de731407a7fcf14098f30a272cd3",
       "source_path": "notebooks/Figure_1/02_Figure1_Plotting.ipynb",
+      "adaptation": "Updated for the integrated public-data workflow; retained estimates are not used as computational inputs.",
+      "previous_sha256": "1a3d077162bb23d5d219106597780df4e503ac2060f861ab7295d6edb0f66f41"
+    },
+    {
+      "path": "notebooks/figures/figure3.ipynb",
+      "origin": "Second revision or clean-run verification",
+      "sha256": "8f59cd77278b00e8c7c66e0861ddcfa4e3ecffc7a7336cca26fa471b02701fde"
+    },
+    {
+      "path": "notebooks/figures/figure4.ipynb",
+      "origin": "Second revision or clean-run verification",
+      "sha256": "c401969b2ade41a839c008b9e3e71fb730b6589fdd9ce5a18e1bfe23b38f58cc"
+    },
+    {
+      "path": "notebooks/figures/figure5.ipynb",
+      "origin": "Second revision or clean-run verification",
+      "sha256": "d4d51f1b776c9e8b4ffe37609763edcd8cfdad74c7d6871094705f5ea8f762cd"
+    },
+    {
+      "path": "notebooks/figures/figure6.ipynb",
+      "origin": "Second revision or clean-run verification",
+      "sha256": "9844cb622c69fbe9d6937a6cc99f51612b901742c7fdf954dc9687e67021a80e"
+    },
+    {
+      "path": "notebooks/figures/figure7.ipynb",
+      "origin": "Second revision or clean-run verification",
+      "sha256": "72e8e2fbaaef1f3049314e1f93daef74622c8fd72ab24103feb43f877d40aa21"
+    },
+    {
+      "path": "notebooks/figures/figure8.ipynb",
+      "origin": "Second revision or clean-run verification",
+      "sha256": "2c13469708a893e25f7e57615a825ef51c71a1f89e1ff7093190688415d41b90",
+      "before_illustrated_figure8_sha256": "d89cd7a29e5b9875de07052fbe22d3229ea8022a5ef6bd2ca8ced2f7f195e932"
+    },
+    {
+      "path": "notebooks/figures/figure_s1.ipynb",
+      "origin": "Second revision or clean-run verification",
+      "sha256": "63e0a90447778363166605436cb714144664702508c265faec57f17059e8e307"
+    },
+    {
+      "path": "notebooks/figures/figure_s10.ipynb",
+      "origin": "Second revision or clean-run verification",
+      "sha256": "327843a21711f09a7f62e8d9756de7fcea1c613462e42748c1ee5c596eb6bb6d"
+    },
+    {
+      "path": "notebooks/figures/figure_s2.ipynb",
+      "origin": "Second revision or clean-run verification",
+      "sha256": "3c89eca0816cdcc2e8c116b7195ff46de477586c7f64e984a08c89ab8791ee1b"
+    },
+    {
+      "path": "notebooks/figures/figure_s3.ipynb",
+      "origin": "Second revision or clean-run verification",
+      "sha256": "bc8c47a402ff5c1b39c1cfb58e19919f67bd994c0406b1d4a7285d9b66bdbcb1"
+    },
+    {
+      "path": "notebooks/figures/figure_s4.ipynb",
+      "origin": "Second revision or clean-run verification",
+      "sha256": "67e61040857cdf11cb6a01fd9ea29dbac4ab228476807c3b46a366191447efe8"
+    },
+    {
+      "path": "notebooks/figures/figure_s5.ipynb",
+      "origin": "Second revision or clean-run verification",
+      "sha256": "5850fab5e179e31a4759f2c97054e74c2f5e9f4e91a665a8ed5615b0f48a97dc"
+    },
+    {
+      "path": "notebooks/figures/figure_s6.ipynb",
+      "origin": "Second revision or clean-run verification",
+      "sha256": "2b36f3a8736c46bd75fdd03804a96d0a464e6b7be7c15b5cd5c49d5f96917984"
+    },
+    {
+      "path": "notebooks/figures/figure_s7.ipynb",
+      "origin": "Second revision or clean-run verification",
+      "sha256": "0daa8cfefb49bb9a479715969ac90503402dbb306bb25aca88b0d2e979498bd0"
+    },
+    {
+      "path": "notebooks/figures/figure_s8.ipynb",
+      "origin": "Second revision or clean-run verification",
+      "sha256": "0680efed08cb478cc7bbc16fc58fecf6d8be40b1b03d1199c8906f599bcfa501"
+    },
+    {
+      "path": "notebooks/figures/figure_s9.ipynb",
+      "origin": "Second revision or clean-run verification",
+      "sha256": "511f309b74640efc326a454cab68eb231cbb3c24fc6b0d97b6019fb60d997808"
+    },
+    {
+      "path": "scripts/cell_communication/cellchat_confirm.py",
+      "sha256": "255eba9cc8e5d7f633e6be7a2c0931c8b5a513a06afbfeab9673c31d703c0e00",
+      "origin": "previously assembled revision code, adapted where needed",
+      "bundle": "Mitoxy_Public_Data_Reproduction_Working_Copy_2026-11-23.zip",
+      "source_path": "scripts/cell_communication/cellchat_confirm.py",
+      "source_sha256": "255eba9cc8e5d7f633e6be7a2c0931c8b5a513a06afbfeab9673c31d703c0e00"
+    },
+    {
+      "path": "scripts/cell_communication/liana_gse159115.py",
+      "sha256": "f4be96a152622a470374e3ff24197200cb62728a291a5bb8547a7d05750dcb9e",
+      "origin": "previously assembled revision code, adapted where needed",
+      "bundle": "Mitoxy_Public_Data_Reproduction_Working_Copy_2026-11-23.zip",
+      "source_path": "scripts/cell_communication/liana_gse159115.py",
+      "source_sha256": "f4be96a152622a470374e3ff24197200cb62728a291a5bb8547a7d05750dcb9e"
+    },
+    {
+      "path": "scripts/cell_communication/paired_exact.py",
+      "sha256": "6dfa46f0b63f03039b0800b92dc3dc4e923e7a95ad2df3134c612e3b97f7f6c2",
+      "origin": "previously assembled revision code, adapted where needed",
+      "bundle": "Mitoxy_Public_Data_Reproduction_Working_Copy_2026-11-23.zip",
+      "source_path": "scripts/cell_communication/paired_exact.py",
+      "source_sha256": "6dfa46f0b63f03039b0800b92dc3dc4e923e7a95ad2df3134c612e3b97f7f6c2"
+    },
+    {
+      "path": "scripts/export_tables.py",
+      "sha256": "ecee8d61dd7cdcd7b54293c9b1b3c24253ddf65ee75b7a75d78e45fcf05d8a22",
+      "origin": "generated for this repository build",
+      "date": "2026-11-23",
+      "adaptation": "Updated for the integrated public-data workflow; retained estimates are not used as computational inputs.",
+      "previous_sha256": "853a527dc8eaa0b9f13c8c71ea55b99794d40c2e67d09f27209909f2b93397a2"
+    },
+    {
+      "path": "scripts/render_figures.py",
+      "origin": "Second revision or clean-run verification",
+      "sha256": "4214163e5270af64c2f4f1e3963257f20ced84bbb2c6d36e35f4cc3f4ba404f6"
+    },
+    {
+      "path": "scripts/reproduce.py",
+      "sha256": "dd6ca61d268cb93a322696a74d1135ad5afe70dfc471d0a54afff0f18f72b0b7",
+      "origin": "previously assembled revision code, adapted where needed",
+      "bundle": "Mitoxy_Public_Data_Reproduction_Working_Copy_2026-11-23.zip",
+      "source_path": "scripts/reproduce.py",
+      "source_sha256": "93c913cbac02444673798bb55f4bb4f5f1754c2ec5f62848e4279a60f4f1a0a0",
+      "previous_sha256": "36bf811471b11d66e7b41d356c01d03b7fa478b83f6faba6ed1d14e0e5e0f688"
+    },
+    {
+      "path": "scripts/run_epic.R",
+      "origin": "generated for the public-data reconstruction",
+      "date": "2026-11-23",
+      "sha256": "93ca356a0e8432428879d3779e571d47bd6f3810b8fa131ccc170be2047d236d",
+      "method_lineage": [
+        "PI supplied epic_revision.R",
+        "generated versioned-source loader"
+      ],
+      "previous_sha256": "1965848badf223b60361831e09070865c1f088c9caf3a9755aa093d156c7dcfc"
+    },
+    {
+      "path": "scripts/run_slurm.sh",
+      "sha256": "8bc1b586fcda081629770b6e2a34ace3b78159d1103a504189b72f9ae10afa70",
+      "origin": "generated for this repository build",
+      "date": "2026-11-23",
+      "previous_sha256": "ee7f6ca10737eabb0275e885d7e41f8ad09198040d7ae2dbc0d04e2eb094e8ff"
+    },
+    {
+      "path": "scripts/verify_gdc.py",
+      "origin": "Second revision or clean-run verification",
+      "sha256": "5c129d5ee6bd4e1eb4e77ae65e19de89c13008a7e4f9205e00584c7c526ffbae"
+    },
+    {
+      "path": "src/mitoxy/__init__.py",
+      "sha256": "0ca93ed5bfab66c245c458b526827b4e612f204434adff82f470195b0be3b8cd",
+      "origin": "previously assembled revision code, adapted where needed",
+      "bundle": "Mitoxy_Public_Data_Reproduction_Working_Copy_2026-11-23.zip",
+      "source_path": "src/mitoxy/__init__.py",
+      "source_sha256": "360f0e98e60fcf978a5bed0e6cd9c548bf6831329c9e07795f87f90088835b6b",
+      "previous_sha256": "360f0e98e60fcf978a5bed0e6cd9c548bf6831329c9e07795f87f90088835b6b",
+      "before_2_2_0_sha256": "5f26eddac90165a98630d94bb8e5f5206fa1e2e231a940c600ef0c2065ab25a7"
+    },
+    {
+      "path": "src/mitoxy/analysis.py",
+      "sha256": "64695393ae01b573f9f7b4038311b25061dea5f8f802102ae16c55057683c30a",
+      "origin": "previously assembled revision code, adapted where needed",
+      "bundle": "Mitoxy_Public_Data_Reproduction_Working_Copy_2026-11-23.zip",
+      "source_path": "src/mitoxy/analysis.py",
+      "source_sha256": "6bbe5a90f57f8fecad66e8efe21e6dc1bc3f74efae5fb1cccc3066aeacbfc7cd",
+      "previous_sha256": "6ad7b547e20dcea3b23a704835c8696fc615bf3989321dc1e383bf897f85128e"
+    },
+    {
+      "path": "src/mitoxy/bulk.py",
+      "sha256": "c24f162d6d7e41dd56aec034923d474d03b92046a830a4a28ae6f68e1125d50e",
+      "origin": "generated for this repository build",
+      "date": "2026-11-23",
       "adaptation": "Updated for the integrated public-data workflow; retained estimates are not used as computational inputs."
+    },
+    {
+      "path": "src/mitoxy/cellular.py",
+      "sha256": "f00cd5c16e2012db68ccc9be7f8d227c34ca81a459d797eeb3807d925159afb1",
+      "origin": "previously assembled revision code, adapted where needed",
+      "bundle": "Mitoxy_Public_Data_Reproduction_Working_Copy_2026-11-23.zip",
+      "source_path": "src/mitoxy/cellular.py",
+      "source_sha256": "bbd2d3c70248321473bc1a628cb7eba95625ab440ab9cdc5ba9c2978a7d51443",
+      "adaptation": "Updated for the integrated public-data workflow; retained estimates are not used as computational inputs.",
+      "before_2_2_0_sha256": "e97e5a53d990fe8437933c38e2275acfee31064ac32c043b6f51ffcff395251c"
+    },
+    {
+      "path": "src/mitoxy/checkmate.py",
+      "sha256": "698ee9f03b7b84020c40e8b9d3bd2eea0c79cfed11a664cb958d4a514d621c98",
+      "origin": "previously assembled revision code, adapted where needed",
+      "bundle": "Mitoxy_Public_Data_Reproduction_Working_Copy_2026-11-23.zip",
+      "source_path": "src/mitoxy/checkmate.py",
+      "source_sha256": "3e185d7c1aaaf141cad13e59b188d6bf35452c66bbf44e9dbfb4a49d0009a994",
+      "previous_sha256": "3e185d7c1aaaf141cad13e59b188d6bf35452c66bbf44e9dbfb4a49d0009a994"
+    },
+    {
+      "path": "src/mitoxy/clearcode.py",
+      "origin": "generated for the public-data reconstruction",
+      "date": "2026-11-23",
+      "sha256": "384e3c63ab89f3a3fbc81e0172e7230a3ea6b33f9d652fe9c3025337ea090f92",
+      "method_lineage": [
+        "PI supplied clearcode34_tcga.py",
+        "published KidneyCancerSubtypes algorithm",
+        "generated publisher reference-table parser"
+      ],
+      "previous_sha256": "7b111bdedd2e4c98c6e7eae49cf8c178a4a4d5c08301afc7057ca4786f5cdbde"
+    },
+    {
+      "path": "src/mitoxy/clinical.py",
+      "sha256": "92a50c98aaaceaf0062f52ad889f8c7b492532dda13ad381683bc52b10fbb1ea",
+      "origin": "generated for this repository build",
+      "date": "2026-11-23",
+      "adaptation": "Updated for the integrated public-data workflow; retained estimates are not used as computational inputs."
+    },
+    {
+      "path": "src/mitoxy/data.py",
+      "sha256": "fee7dee5105ff9288b888f35ea0ed7ba0eaa256d2a29be2375866bbc27930e0a",
+      "origin": "previously assembled revision code, adapted where needed",
+      "bundle": "Mitoxy_Public_Data_Reproduction_Working_Copy_2026-11-23.zip",
+      "source_path": "src/mitoxy/data.py",
+      "source_sha256": "0aaa50f6ff40308ff567b15a9ea1381ae0f9533839aedd80a2b24bb113698815",
+      "previous_sha256": "c6453577289c231b7060ee435b331c9b8a0a545a794a9163b628fb77d2acadb4",
+      "before_2_2_0_sha256": "9edd45846d349936fd520e3d8efbaf1d5828de8dd48e2e8af4b93133eddb8654"
+    },
+    {
+      "path": "src/mitoxy/deconvolution.py",
+      "origin": "generated for the public-data reconstruction",
+      "date": "2026-11-23",
+      "sha256": "a5997a556899d07c713036d2b1b4eae13f46d334bd4dd2b50cc3dd940fe0fd72",
+      "method_lineage": [
+        "PI supplied revision_immune.py and revision_additional.py",
+        "generated public Xena TPM input builder"
+      ]
+    },
+    {
+      "path": "src/mitoxy/evolution.py",
+      "sha256": "386f950ddc9950bc9d4d9e9bab44ad94ecc6210cc493096d22a73c7f7bad38f1",
+      "origin": "generated for this repository build",
+      "date": "2026-11-23",
+      "adaptation": "Updated for the integrated public-data workflow; retained estimates are not used as computational inputs."
+    },
+    {
+      "path": "src/mitoxy/extensions.py",
+      "origin": "generated for the public-data reconstruction",
+      "date": "2026-11-23",
+      "sha256": "c7cce2b1d76ee9637195079e893228d6c1bfb72f4b9c4b946090e22870e7c76f",
+      "method_lineage": [
+        "PI supplied javelin_cptac_coupling_and_45gene.py",
+        "PI supplied TCGA_leave_one_gene_out.py",
+        "PI supplied score45_models.py",
+        "generated public-input adaptations"
+      ],
+      "previous_sha256": "ed5d301b673dab8a68ec98de646acdd049e504c0b4d554721a2aebce7b826b5e"
+    },
+    {
+      "path": "src/mitoxy/figures.py",
+      "sha256": "912278d80b012029b4ed6e0855982a84416ec03567498810bc2a4f4862adedd7",
+      "origin": "generated for this repository build",
+      "date": "2026-11-23",
+      "adaptation": "Updated for the integrated public-data workflow; retained estimates are not used as computational inputs.",
+      "previous_sha256": "d9014be1f98fb87311adf307e0c31a50566af995d89a51fade978781666f103e",
+      "pre_figure_edit_sha256": "38a0bbeed69527e4a07840b083ed22e6a3e8643bf62aea34526bf29bdcd7d3df"
+    },
+    {
+      "path": "src/mitoxy/framework.py",
+      "origin": "Second revision or clean-run verification",
+      "sha256": "2c1f31ef1abd945352266b363e9ce698e353d78fd5a7dc4926b1eb7cc3b92117",
+      "pre_figure_edit_sha256": "39712dbd839ab3996be7109be1e986af6a510ad35b8718ee6c306f3b49177071",
+      "before_illustrated_figure8_sha256": "c3ed8ab5b687b828621eb506d59779b4c22590abd09a1da5ddda719869d99ad3",
+      "before_2D_figure8_sha256": "cc707d95c34f3c105f3567a54cabe13ae7ead1171a1c15ab9e4964b544f764fc"
+    },
+    {
+      "path": "src/mitoxy/immune.py",
+      "origin": "generated for the public-data reconstruction",
+      "date": "2026-11-23",
+      "sha256": "0257243c1fb7b2ca22b8c521182d4b05709a11b0c9a81bd666e68e1d9526fc4e",
+      "method_lineage": [
+        "PI supplied reconcile_tcga_immune.py",
+        "generated GDC PanImmune input joins"
+      ],
+      "adaptation": "Updated for the integrated public-data workflow; retained estimates are not used as computational inputs."
+    },
+    {
+      "path": "src/mitoxy/input_qc.py",
+      "sha256": "30a8bf6104e59bf73585953a934e63f89ed28bd8ecc4bff0d0acd1695ec9502b",
+      "origin": "previously assembled revision code, adapted where needed",
+      "bundle": "Mitoxy_Public_Data_Reproduction_Working_Copy_2026-11-23.zip",
+      "source_path": "src/mitoxy/input_qc.py",
+      "source_sha256": "30a8bf6104e59bf73585953a934e63f89ed28bd8ecc4bff0d0acd1695ec9502b"
+    },
+    {
+      "path": "src/mitoxy/notebooks.py",
+      "sha256": "2949ad6805d2a4c424061e2a813e64fdf92c4cc9b41bd05ce2ed37c3ab40ebf8",
+      "origin": "generated for this repository build",
+      "date": "2026-11-23"
+    },
+    {
+      "path": "src/mitoxy/os_kirc.py",
+      "origin": "Second revision or clean-run verification",
+      "sha256": "f965ed7870723cdd9586053a7af5aa43f4c1b7177d96233141647db175569671"
+    },
+    {
+      "path": "src/mitoxy/pathways.py",
+      "origin": "generated for the public-data reconstruction",
+      "date": "2026-11-23",
+      "sha256": "5ea45e8a9d7ffd99664a91b9434906ae769a80f7910c20e8edfdfc921277d61d",
+      "method_lineage": [
+        "PI supplied competitive_gsea_adjusted.py",
+        "PI supplied proliferation_and_permutations.py",
+        "generated public-input adapters"
+      ],
+      "adaptation": "Updated for the integrated public-data workflow; retained estimates are not used as computational inputs."
+    },
+    {
+      "path": "src/mitoxy/plot_style.py",
+      "origin": "Second revision or clean-run verification",
+      "sha256": "19b00a1aa9aea46a778ea3668d781dd4493200c5d9c885da304906392898fa64"
+    },
+    {
+      "path": "src/mitoxy/proteomics.py",
+      "origin": "generated for the public-data reconstruction",
+      "date": "2026-11-23",
+      "sha256": "6ab331386bb9697456ad18e272cf852a888e8f950183781ee38e281064dd9c8e",
+      "method_lineage": [
+        "PI supplied revision_extended.py kinase routine",
+        "public CPTAC package data conventions",
+        "generated sequence-verified layer analyses"
+      ]
+    },
+    {
+      "path": "src/mitoxy/recovered_inputs.py",
+      "sha256": "218d3504f0cadf8f3959204845effe3eb5b9e87f75e80bd9a7468df9135de786",
+      "origin": "previously assembled revision code, adapted where needed",
+      "bundle": "Mitoxy_Public_Data_Reproduction_Working_Copy_2026-11-23.zip",
+      "source_path": "src/mitoxy/recovered_inputs.py",
+      "source_sha256": "a5aca82fa2834775107fc1d7b107f7cb5d7e46ae62188bd850736712b8f44577",
+      "previous_sha256": "c24d05e8c78ca5e27d90ef708850c7cc459e958b3e835309ef644cfe710f2780"
+    },
+    {
+      "path": "src/mitoxy/reproduction_plots.py",
+      "sha256": "1036a69eb1714535d2c14a135625209d808020c83145acfe476810f6e9c8e79a",
+      "origin": "previously assembled revision code, adapted where needed",
+      "bundle": "Mitoxy_Public_Data_Reproduction_Working_Copy_2026-11-23.zip",
+      "source_path": "src/mitoxy/reproduction_plots.py",
+      "source_sha256": "c2d253d31ff68143667098bc8d784aea8665c77733c0cbd1c68fa6d9f1f33a55",
+      "adaptation": "Updated for the integrated public-data workflow; retained estimates are not used as computational inputs.",
+      "previous_sha256": "174bc9471ab561e7ebf7aac714f60207a614aa5969aa3d9cfe33a55dac090dbe"
+    },
+    {
+      "path": "src/mitoxy/round2.py",
+      "origin": "Second revision or clean-run verification",
+      "sha256": "46ed184e325327ddb02c6e389b33b50491fc63a99e85c460c8d258936cc84031"
+    },
+    {
+      "path": "src/mitoxy/score_sample.py",
+      "origin": "Second revision or clean-run verification",
+      "sha256": "780b3481d61d11381a4def73df2ee2199f2bf69bb89dc294fd783f130827d367"
+    },
+    {
+      "path": "src/mitoxy/source.py",
+      "sha256": "a4e4bfeb654c31f4fc6d8a64adcc3682a68d734f8454c0f5e2dd1b8027f759d3",
+      "origin": "generated for this repository build",
+      "date": "2026-11-23",
+      "previous_sha256": "210558a7ec0ca1b7d236b80e9123d60cff1e554b50cd2dbef5abfb73abc9c9e9"
+    },
+    {
+      "path": "src/mitoxy/spatial.py",
+      "sha256": "554143c2707dfdce1c5c84e97143ece961703bc909fa8c9555e847c770f7c10a",
+      "origin": "previously assembled revision code, adapted where needed",
+      "bundle": "Mitoxy_Public_Data_Reproduction_Working_Copy_2026-11-23.zip",
+      "source_path": "src/mitoxy/spatial.py",
+      "source_sha256": "ac5ad51c898a626624d982f1918abb24a6358bb5409a37557dd239108fcaa4a2",
+      "previous_sha256": "ac5ad51c898a626624d982f1918abb24a6358bb5409a37557dd239108fcaa4a2"
+    },
+    {
+      "path": "src/mitoxy/supplementary_plots.py",
+      "sha256": "0481a151335571fe8b43c5295f97ca783a1c9759060064a58fb5a3131d57720f",
+      "origin": "generated for this repository build",
+      "date": "2026-11-23",
+      "adaptation": "Updated for the integrated public-data workflow; retained estimates are not used as computational inputs.",
+      "previous_sha256": "d04131af73bd56f2e89730c87fd43e862f148673f35ab611e5a07e5a8bdc115d"
+    },
+    {
+      "path": "src/mitoxy/supplements.py",
+      "sha256": "1f4d410296b8d85a43c98aac10bb01641e014ac43895507a7345abc1b2cc6043",
+      "origin": "generated for this repository build",
+      "date": "2026-11-23"
+    },
+    {
+      "path": "src/mitoxy/survival.py",
+      "sha256": "b02c9a8cf0c1cdd3c0ed8a09d0b1a9c6981fbd2951e0c4d3c45dcd502a5829d3",
+      "origin": "previously assembled revision code, adapted where needed",
+      "bundle": "Mitoxy_Public_Data_Reproduction_Working_Copy_2026-11-23.zip",
+      "source_path": "src/mitoxy/survival.py",
+      "source_sha256": "b02c9a8cf0c1cdd3c0ed8a09d0b1a9c6981fbd2951e0c4d3c45dcd502a5829d3"
+    },
+    {
+      "path": "src/mitoxy/tenx.py",
+      "sha256": "88cd1262a3bbc0478040a835b5d1315647dcf93038af3e8a06a7f55359a328b7",
+      "origin": "previously assembled revision code, adapted where needed",
+      "bundle": "Mitoxy_Public_Data_Reproduction_Working_Copy_2026-11-23.zip",
+      "source_path": "src/mitoxy/tenx.py",
+      "source_sha256": "88cd1262a3bbc0478040a835b5d1315647dcf93038af3e8a06a7f55359a328b7"
+    },
+    {
+      "path": "src/mitoxy/workflow.py",
+      "sha256": "2a646ccdc666b1d8f8f6e0eaa2acb000da25a1a65f7fc341ce38cd25b0e1dbf7",
+      "origin": "previously assembled revision code, adapted where needed",
+      "bundle": "Mitoxy_Public_Data_Reproduction_Working_Copy_2026-11-23.zip",
+      "source_path": "src/mitoxy/workflow.py",
+      "source_sha256": "cb87e06f43b43b5eea2b1e9a4b90e4a9315b8be23c69ff1c742b1b3cc8d85048",
+      "adaptation": "Updated for the integrated public-data workflow; retained estimates are not used as computational inputs.",
+      "previous_sha256": "66870ab3d33a19a04ad226a3cfc2d23ca8a6b7b121a5c90edd5858ce6e641674",
+      "before_illustrated_figure8_sha256": "212caf9f76170abf0bfcecb7406cb722c1fa4122691144e25265e9ef2cb9500f"
     },
     {
       "path": "tests/test_analysis.py",
@@ -430,6 +746,21 @@
       "bundle": "Mitoxy_Public_Data_Reproduction_Working_Copy_2026-11-23.zip",
       "source_path": "tests/test_analysis.py",
       "source_sha256": "40b72fa43bd2d8b27add497a01a0db32fcc00b2be428d8ff02621a78cead654f"
+    },
+    {
+      "path": "tests/test_editor_scoring.py",
+      "origin": "Second revision or clean-run verification",
+      "sha256": "8edfeab5813ff10c745facdb7ebab250943f5212ffad64d3d8a75706ccbe7d58"
+    },
+    {
+      "path": "tests/test_figure_reporting.py",
+      "sha256": "e90b9fa1caf20c264e5ae37b9e71d24a37435d9fa89668500d5c7330d2a642e9",
+      "origin": "R2 enrichment q-value display tests"
+    },
+    {
+      "path": "tests/test_framework.py",
+      "origin": "Figure 8 analytical input and matched-pair tests",
+      "sha256": "eed9289fbc0a0daeb2f42a36c706850df633c1a150a6319ea29d81c5ea0e2e90"
     },
     {
       "path": "tests/test_public_reproduction.py",
@@ -441,104 +772,24 @@
       "adaptation": "Updated for the integrated public-data workflow; retained estimates are not used as computational inputs."
     },
     {
-      "path": "config/GSE159115_sample_metadata.json",
-      "origin": "generated for the public-data reconstruction",
-      "date": "2026-11-23",
-      "sha256": "fedb5d375d4aff0da38c05a9261da3d621ce26c85de48d042a958a186056853f"
+      "path": "tests/test_r2_audit.py",
+      "origin": "Second revision or clean-run verification",
+      "sha256": "f6160b8c7136564e72271e001c618344b02db6e0b4ddb0e17ff43fe1d5d9be88"
     },
     {
-      "path": "config/GSE210041_sample_metadata.json",
-      "origin": "generated for the public-data reconstruction",
-      "date": "2026-11-23",
-      "sha256": "9b4855876d0cf053803cb7da95b78bfc4ebc7ef6a738594ad9a5935a457b28df"
+      "path": "tests/test_round2.py",
+      "origin": "Second revision or clean-run verification",
+      "sha256": "76f014b55f478f9a023c1adb2a1559d93efddfb5e4c075c9d80dc6dc828dbda5"
     },
     {
-      "path": "config/GSE235046_samples.csv",
-      "origin": "generated for the public-data reconstruction",
-      "date": "2026-11-23",
-      "sha256": "bfa93d5cb6bc8cb5d9ef098f4272ebf1ce28423521c1e9b51fdfc712bf521807"
-    },
-    {
-      "path": "config/base_repository.json",
-      "origin": "generated for the public-data reconstruction",
-      "date": "2026-11-23",
-      "sha256": "072d48ccaa5be7dadf66c6e81403aa3e78f2cbb100a3938e885851a23198df53"
-    },
-    {
-      "path": "config/custom_comparators.json",
-      "origin": "generated for the public-data reconstruction",
-      "date": "2026-11-23",
-      "sha256": "5600fd4da61b953ca99c84b3b7b27dffb89d942b46844e07652ec20e77f3107b"
-    },
-    {
-      "path": "config/genesets/comparators_human.gmt",
-      "origin": "generated for the public-data reconstruction",
-      "date": "2026-11-23",
-      "sha256": "0eed0f4592830cf90acd6597c32af68eeab1d2eb1b2ddcec5a4cd409377ae3cf"
-    },
-    {
-      "path": "config/genesets/enrichment_human.gmt",
-      "origin": "generated for the public-data reconstruction",
-      "date": "2026-11-23",
-      "sha256": "2b5784cf520f55256e301547964dd973416582544b7c6d69d13191dcaa671a5b"
-    },
-    {
-      "path": "config/genesets/enrichment_mouse.gmt",
-      "origin": "generated for the public-data reconstruction",
-      "date": "2026-11-23",
-      "sha256": "179a54861c7978fd73cd7f6528c40b23c77880ea380f837a8f67a3ec78e1550f"
-    },
-    {
-      "path": "config/liana_consensus_1.10.0.csv",
-      "origin": "generated for the public-data reconstruction",
-      "date": "2026-11-23",
-      "sha256": "8066a7737eb95dde061c8f5f99fa89db8d8600c3b4ed17bf08ec91a25e7c1980"
-    },
-    {
-      "path": "config/liana_resource.json",
-      "origin": "generated for the public-data reconstruction",
-      "date": "2026-11-23",
-      "sha256": "b81a7550e369dbaa195c99f46bb3e446dbd0cf4a867b0d4af32e39ab88106027"
-    },
-    {
-      "path": "config/manuscript_outputs.json",
-      "origin": "generated for the public-data reconstruction",
-      "date": "2026-11-23",
-      "sha256": "fc36f08301ab43d898c1731688f086bdb79115fad518114a51363b519d1f187b",
-      "adaptation": "Updated for the integrated public-data workflow; retained estimates are not used as computational inputs."
-    },
-    {
-      "path": "config/original_public_source_manifest.csv",
-      "origin": "generated for the public-data reconstruction",
-      "date": "2026-11-23",
-      "sha256": "b3d6bf945a883b1ad7b29ab0947e0affbab03457c866338fe10cdc8825d2d464"
-    },
-    {
-      "path": "config/phosphosites.json",
-      "origin": "generated for the public-data reconstruction",
-      "date": "2026-11-23",
-      "sha256": "b7a6d041baa0ae9b0b6db98b997e1ca2897257a999d8266f797a8a59229c9e34"
-    },
-    {
-      "path": "config/public_sources.json",
-      "origin": "generated for the public-data reconstruction",
-      "date": "2026-11-23",
-      "sha256": "84972744e1b3968eb507b02199e3cf3fc835bc900e3bfab71a5922e7b39c2a5e"
-    },
-    {
-      "path": "config/signature45.json",
-      "origin": "generated for the public-data reconstruction",
-      "date": "2026-11-23",
-      "sha256": "b585c498bc662f66b9bf4c93c9d6c425437989f556de72d6c502bfe035400e02"
-    },
-    {
-      "path": "config/table_sources.json",
-      "origin": "generated for the public-data reconstruction",
-      "date": "2026-11-23",
-      "sha256": "85bf041de37c849b841fe344896375731df719e52b73e46fabe75d393b563d1d",
-      "adaptation": "Updated for the integrated public-data workflow; retained estimates are not used as computational inputs."
+      "path": "tests/test_workflow_inputs.py",
+      "origin": "Second revision or clean-run verification",
+      "sha256": "aebfd5840ea1381854fccd0d0f982fe7c85290ed1e987e07d17c6d9703822a51",
+      "before_2_2_0_sha256": "d16aae29cadcd4e4ffbc06c9c7111d6cc152fb7cac6cb41d04e90143cd2d87ef"
     }
   ],
   "note": "Adaptations are not asserted to be byte-identical to source. Generated model implementations are documented in source and tested independently.",
-  "scope": "Executable code, tests and fixed configuration. User-supplied sources and newly generated implementations are identified. No historical result bundle is required at runtime."
+  "scope": "SHA-256 covers the current analysis files under config, src, tests, scripts, notebooks and examples, excluding this manifest itself. The base_commit refers to the initial submission. The public_revision_parent is the patch target. Original bundle and source fields record provenance before adaptation.",
+  "public_revision_parent": "ffeb09ffc964822ca757f51846ee1a6f31f42c2b",
+  "public_revision_tree": "7c158df7cdbf87dc35061ce3a60fe210c50aeb25"
 }

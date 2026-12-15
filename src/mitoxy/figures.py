@@ -18,6 +18,13 @@ def finish(fig,number,sources):
     (out/f'Figure_{number}.sources.json').write_text(json.dumps(sources,indent=2)+'\n')
 
 
+def _enrichment_q_label(value):
+    """Use a reporting threshold for small empirical FDRs, including zero."""
+    if not np.isfinite(value) or not 0 <= value <= 1:
+        raise ValueError("Expected a finite GSEA FDR between 0 and 1")
+    return "q < 0.001" if value < .001 else f"q = {value:.4f}"
+
+
 def source():
     style();d=ROOT/'data/processed/figure_7_clean';fig,axs=plt.subplots(3,2,figsize=(12,12),layout='constrained')
     p=pd.read_csv(d/'panel_b_pca.csv');groups=['Media','LPS','CS','LPS+CS','LPS+CS+Torin']
@@ -60,8 +67,11 @@ def source():
     import textwrap
     labels=[textwrap.fill(short.get(n,n.replace('HALLMARK_','').replace('_',' ').capitalize()),25) for n in q.Term]
     ax=axs[2,1];ax.barh(labels,q.NES,color=C[3]);ax.invert_yaxis();ax.set_xlabel('Attenuation NES (combined − Torin)');ax.margins(x=.30)
-    for i,(_,r) in enumerate(q.iterrows()):ax.text(r.NES+.03,i,'q < resolution' if r['FDR q-val']==0 else f"q={ptext(r['FDR q-val'])}",va='center',fontsize=7)
-    finish(fig,'1',{'scores':str(d.relative_to(ROOT)),'pathways':'results/source_de/GSEA_all.csv','direction':'Panel E reports Torin minus combined; panel F reverses the NES sign to display attenuation'})
+    for i,(_,r) in enumerate(q.iterrows()):
+        ax.text(r.NES+.03,i,_enrichment_q_label(r['FDR q-val']),va='center',fontsize=7)
+    finish(fig,'1',{'scores':str(d.relative_to(ROOT)),'pathways':'results/source_de/GSEA_all.csv',
+                    'panel_F_labels':'GSEApy empirical FDR estimates below 0.001, including zero, display as q < 0.001. This threshold is a reporting convention.',
+                    'direction':'Panel E reports Torin minus combined; panel F reverses the NES sign to display attenuation'})
 
 def architecture():
     style();fig,axs=plt.subplots(2,2,figsize=(12,9),layout='constrained')
@@ -79,7 +89,12 @@ def architecture():
     finish(fig,'4',{'models':'results/TRACERx_models.csv','loadings':'results/TRACERx_PC1_loadings.csv','Rest3':'mean of complete-case gene z scores; not subsequently standardized'})
 
 def specificity():
-    style();fig,axs=plt.subplots(3,2,figsize=(12,12),layout='constrained');d=ROOT/'data/processed/figure_2_clean'
+    style()
+    fig=plt.figure(figsize=(12,15),layout='constrained')
+    grid=fig.add_gridspec(4,2,height_ratios=[1,1,1.7,1.5])
+    axs=np.array([[fig.add_subplot(grid[i,j]) for j in range(2)] for i in range(3)])
+    g=fig.add_subplot(grid[3,:])
+    d=ROOT/'data/processed/figure_2_clean'
     p=pd.read_csv(d/'panels_a_b_purity_models.csv')
     for ax,(_,group) in zip(axs[0],p.groupby('analysis',sort=False)):
         forest(ax,group,[f'{r.endpoint}   n={r.n}' for r in group.itertuples()],colors=C[:2],xlabel='Adjusted effect per SD Mitoxy (β)')
@@ -94,9 +109,22 @@ def specificity():
             for variant,comparison,label in [('main','base','Base'),('main','plus_8','Eight programs'),('main','plus_ComparatorPC1','Comparator PC1'),('no_overlap','plus_8','Eight, no overlap'),('no_overlap','plus_ComparatorPC1','PC1, no overlap')]:
                 rows.append(m[m.variant.eq(variant)&m.comparison.eq(comparison)&m.outcome.eq(outcome)].iloc[0]);labels.append(f'{cohort}: {label}')
         forest(ax,pd.DataFrame(rows),labels,colors=([C[0],C[1],C[2],C[3],C[3]])*2,xlabel=f'{outcome.title()} coefficient per cohort SD (95% CI)')
-    finish(fig,'3',{'purity_null':str(d.relative_to(ROOT)),'comparators':'results/bulk','scaling':'Clinical input and score reference populations are specified in docs/METHODS.md'})
+    root=ROOT/'results/pathways'
+    patient=pd.read_csv(root/'TCGA_Hallmark_sample_permutation.csv')
+    competitive=pd.read_csv(root/'TCGA_Hallmark_competitive_sample_permutation.csv')
+    displayed=patient.loc[patient.beta_high_vs_low.abs().nlargest(8).index].copy()
+    displayed=displayed.rename(columns={'beta_high_vs_low':'beta','ci95_low':'ci_low','ci95_high':'ci_high'})
+    names=displayed.pathway.str.replace('HALLMARK_','',regex=False).str.replace('_',' ').str.capitalize().replace({'Dna repair':'DNA repair', 'Il6 jak stat3 signaling':'IL6 JAK STAT3 signaling','Myc targets v1':'MYC targets v1','Myc targets v2':'MYC targets v2'})
+    colors=[C[0] if b>0 else C[1] for b in displayed.beta]
+    forest(g,displayed,names,colors=colors,annotate=False,xlabel='Adjusted Hallmark score difference, Equal4-high minus Equal4-low (95% CI)')
+    lo,hi=g.get_xlim()
+    g.set_xlim(lo,hi+.31*(hi-lo))
+    for i,r in enumerate(displayed.itertuples()):
+        g.text(.79,i,f'β = {r.beta:+.3f}     q = {r.BH_q_50_sets:.3g}',va='center',fontsize=8,transform=g.get_yaxis_transform())
+    g.set_title(f'Patient-level tests, n = {int(patient.n_patients.iloc[0])}      |      BH q < 0.05 in {sum(patient.BH_q_50_sets<.05)}/{len(patient)} sets      |      Competitive GSEA, {sum(competitive.BH_q<.05)}/{len(competitive)} sets')
+    finish(fig,'3',{'hallmark':'results/pathways','purity_null':str(d.relative_to(ROOT)),'comparators':'results/bulk','scaling':'Clinical input and score reference populations are specified in docs/METHODS.md'})
 
-def evolution():
+def regional_supplement():
     from matplotlib.patches import FancyBboxPatch, Circle
     import json
     style();fig=plt.figure(figsize=(12,14),layout='constrained')
@@ -137,7 +165,7 @@ def evolution():
     axe.set(yticks=range(len(metrics)),yticklabels=[display.get(k,k.replace('_',' ')) for k in metrics],xlabel='Association with genomic ITH (Spearman ρ)',ylim=(len(metrics)-.5,-.5));axe.axvline(0,color='#AAB5C1',ls='--',lw=.8);axe.legend(ncol=2,loc='upper left');axe.grid(axis='y',visible=False)
     b=pd.read_csv(ROOT/'results/bulk/TRACERx_models.csv');b=b[b.outcome.eq('Mitoxy')&b.comparison.eq('comparator_pc1')]
     forest(axf,b,b.variant.str.replace('_',' ').tolist(),colors=[C[2],C[3]][:len(b)],xlabel='Punctuated effect with comparator PC1 (95% CI)')
-    finish(fig,'5',{'regional':'results/evolution','models':'results/TRACERx_models.csv','comparators':'results/bulk/TRACERx_models.csv'})
+    finish(fig,'S9',{'regional':'results/evolution','models':'results/TRACERx_models.csv','comparators':'results/bulk/TRACERx_models.csv'})
 
 def clinical():
     """Four cohort cards and four association panels; no score-definition block."""
@@ -174,3 +202,57 @@ def clinical():
     e.set_xlim(min(-.04,q.ci_low.min()-.04),max(.78,q.ci_high.max()+.3))
     for i,r in q.iterrows():box(e,.73,i,f'median ρ = {r["median"]:.2f}\n{100*r.direction_positive_frac:.0f}% positive',C[3],e.get_yaxis_transform())
     finish(fig,'2',{'clinical':str(root.relative_to(ROOT)),'cohort_counts':'union of clinical input patients; TRACERx_sample_summary.json','panel_A':'Cohort cards only'})
+
+
+def evolution():
+    """Clinical subtype, log-scale patient scores and matched contrasts."""
+    from scipy.stats import mannwhitneyu,spearmanr
+    style()
+    root=ROOT/'results/round2_revision'
+    tc=pd.read_csv(ROOT/'results/TCGA_sensitivities/analysis_patients.csv')
+    pts=pd.read_csv(root/'tracerx_points.csv').query("scale=='log2p1'")
+    contrasts=pd.read_csv(root/'tracerx_matched_models.csv').query("score=='Equal4'")
+    dispersion=pd.read_csv(ROOT/'results/evolution/ITH_dispersion.csv')
+    rng=np.random.default_rng(20261211)
+    fig,axes=plt.subplots(3,2,figsize=(12,12),layout='constrained')
+    a,b,c,d,e,f=axes.flat
+    for axis,frame,labels,group,metric,palette in [
+            (a,tc,['ccA','ccB'],'ClearCode34','Mitoxy',[C[0],C[1]]),
+            (b,pts,['Branched','Linear','Other','Punctuated'],'condition','Equal4',[C[0],C[2],C[3],C[1]])]:
+        samples=[frame.loc[frame[group].eq(name),metric].dropna().values for name in labels]
+        if sum(map(len,samples))!=len(frame):raise ValueError('Unclassified patient')
+        if axis is a:
+            v=a.violinplot(samples,positions=range(len(labels)),showextrema=False,widths=.87)
+            for body,col in zip(v['bodies'],palette):
+                body.set_facecolor(col);body.set_alpha(.15)
+            u=mannwhitneyu(samples[1],samples[0],alternative='two-sided')
+            r=2*u.statistic/(len(samples[0])*len(samples[1]))-1
+            a.set_title(f'TCGA-KIRC  ·  Mann–Whitney P = {ptext(u.pvalue)}     r = {r:.2f}')
+        else:b.set_title('TRACERx Renal  ·  log₂(TPM+1)')
+        for i,(sample,col) in enumerate(zip(samples,palette)):
+            axis.scatter(i+rng.uniform(-.18,.18,len(sample)),sample,s=11 if axis is a else 29,
+                         color=col,alpha=.63 if axis is a else .86,linewidths=.28,edgecolors='white')
+            l,m,h=np.percentile(sample,[25,50,75])
+            if axis is a:axis.vlines(i,l,h,lw=4,color=C[4])
+            axis.hlines(m,i-.22,i+.22,lw=2.1,color=C[4])
+        axis.set(xticks=range(len(labels)),xticklabels=[f'{g}\nn = {len(x)}' for g,x in zip(labels,samples)],
+                 xlim=(-.53,len(labels)-.47),ylabel='Equal4 (cohort SD units)')
+        axis.grid(False,axis='x')
+    labels=[('TPM' if r.scale=='TPM' else 'log₂(TPM+1)')+'\n'+r.adjustment for r in contrasts.itertuples()]
+    forest(c,contrasts,labels,colors=[C[0] if v=='TPM' else C[3] for v in contrasts.scale],
+           xlabel='Punctuated minus remaining tumors (SD, 95% CI)')
+    c.set_title('TRACERx Renal  ·  matched patient contrasts')
+    for axis,key,title in [(d,'wgi','Weighted genome instability (WGI)'),(e,'ith','Genomic intratumoral heterogeneity (ITH)')]:
+        for group,col in zip(['Branched','Linear','Other','Punctuated'],[C[0],C[2],C[3],C[1]]):
+            v=pts[pts.condition.eq(group)]
+            axis.scatter(v[key],v.Equal4,s=26,color=col,edgecolors='white',linewidths=.45,alpha=.9)
+        rho,p=spearmanr(pts[key],pts.Equal4)
+        axis.set(xlabel=title,ylabel='Equal4 (cohort SD units)',title=f'log₂(TPM+1)  ·  Spearman ρ = {rho:.2f}     P = {ptext(p)}')
+    keep=dispersion.query("model=='adjusted'").copy()
+    keep=keep[keep.metric.isin(['range','sd','mad'])]
+    labs=[{'ITH':'ITH','wgii':'WGI'}[r.genomic_feature]+'  ·  '+{'range':'Range','sd':'SD','mad':'MAD'}[r.metric] for r in keep.itertuples()]
+    forest(f,keep,labs,value='rho',symbol='ρ',colors=[C[2] if g=='ITH' else C[3] for g in keep.genomic_feature],
+           xlabel='Partial rank correlation (95% CI)')
+    f.set_title(f'Within-tumor dispersion  ·  TPM, n = {int(keep.n.iloc[0])}')
+    finish(fig,'5',{'TCGA':'results/TCGA_sensitivities/analysis_patients.csv',
+                     'TRACERx':'results/round2_revision','dispersion':'results/evolution/ITH_dispersion.csv'})

@@ -73,7 +73,9 @@ def tcga_sensitivities():
     for y in ['grade','stage']:
         common=d.dropna(subset=[y,'Mitoxy']+cov+['E2F','G2M','E2F_G2M_union'])
         for sig in ['E2F','G2M','E2F_G2M_union']:
-            rows.append(dict(analysis='proliferation',signature=sig,**model(common,y,['Mitoxy']+cov+[sig],'Mitoxy',f'TCGA.{y}.plus_{sig}')[0]))
+            for term in ['Mitoxy',sig]:
+                rows.append(dict(analysis='proliferation',signature=sig,
+                    **model(common,y,['Mitoxy']+cov+[sig],term,f'TCGA.{y}.plus_{sig}')[0]))
         for g in GENES:
             rows.append(dict(analysis='leave_one_out',signature='without_'+g,**model(d,y,['without_'+g]+cov,'without_'+g,f'TCGA.{y}.without_{g}')[0]))
             rows.append(dict(analysis='joint_four_gene',signature=g,**model(d,y,GENES+['age','male'],g,f'TCGA.{y}.joint.{g}')[0]))
@@ -92,9 +94,9 @@ def tcga_sensitivities():
     summary=d.groupby('ClearCode34').Mitoxy.agg(n='size',median='median')
     a=d.loc[d.ClearCode34.eq('ccB'),'Mitoxy'];b=d.loc[d.ClearCode34.eq('ccA'),'Mitoxy'];test=stats.mannwhitneyu(a,b,alternative='two-sided');summary['p_MannWhitney']=test.pvalue;summary['rank_biserial_ccB_minus_ccA']=2*test.statistic/(len(a)*len(b))-1
     summary.to_csv(out/'ClearCode34_score_summary.csv')
+    d.to_csv(out/'analysis_patients.csv')
     from .clearcode import benchmark
     benchmark(calls).to_csv(out/'ClearCode34_benchmark.csv',index=False)
-    d.to_csv(out/'analysis_patients.csv')
 
 def architecture():
     import re

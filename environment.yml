@@ -4,6 +4,7 @@ channels:
 dependencies:
   - python=3.12
   - r-base=4.4
+  - inkscape
   - pip
   - pip:
       - -r requirements.txt

@@ -121,8 +121,8 @@
   },
   {
     "table": "S1",
-    "sheet": "Spatial archived",
-    "path": "results/GSE210041/archived_summary.csv"
+    "sheet": "Spatial revised epithelial",
+    "path": "results/GSE210041/revised_epithelial.csv"
   },
   {
     "table": "S1",
@@ -358,5 +358,45 @@
     "table": "S1",
     "sheet": "Evolution omnibus",
     "path": "data/processed/supplementary_figure_s4/panel_b_evolution_omnibus.csv"
+  },
+  {
+    "table": "S4",
+    "sheet": "S4.01_Ordinal_grade",
+    "path": "results/round2_revision/ordinal_grade.csv"
+  },
+  {
+    "table": "S4",
+    "sheet": "S4.02_Gene_models",
+    "path": "results/round2_revision/tcga_component_models.csv"
+  },
+  {
+    "table": "S4",
+    "sheet": "S4.03_TRACERx",
+    "path": "results/round2_revision/tracerx_matched_models.csv"
+  },
+  {
+    "table": "S4",
+    "sheet": "S4.04_Revision_changes",
+    "path": "results/round2_revision/estimate_history.csv"
+  },
+  {
+    "table": "S4",
+    "sheet": "S4.05_Omnibus",
+    "path": "results/round2_revision/tracerx_omnibus.csv"
+  },
+  {
+    "table": "S4",
+    "sheet": "S4.06_Thresholds",
+    "path": "results/round2_revision/ordinal_grade_thresholds.csv"
+  },
+  {
+    "table": "S4",
+    "sheet": "S4.07_TCGA_survival",
+    "path": "data/processed/supplementary_figure_s1/tcga_survival_audit.csv"
+  },
+  {
+    "table": "S4",
+    "sheet": "S4.08_TRACERx_influence",
+    "path": "results/round2_revision/tracerx_influence.csv"
   }
 ]

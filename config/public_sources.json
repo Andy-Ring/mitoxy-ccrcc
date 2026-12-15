@@ -57,6 +57,7 @@
   },
   {
     "path": "GSE235046/GSE235046_family.soft",
+    "ancillary": true,
     "url": "https://www.ncbi.nlm.nih.gov/geo/query/acc.cgi?acc=GSE235046&targ=all&form=text&view=full",
     "sha256": "04b7de017e9832fe91812abd005c2dc934fd5e09ebe3bef384b80e42f34df09a",
     "bytes": 32118305,
@@ -269,7 +270,9 @@
     "group": "E-MTAB-1980",
     "role": "A-MEXP-2183.adf.txt",
     "sha256": "d1e490431494ea07ab14c1849b61212a862bb2f73b2575114c219be28b23788f",
-    "bytes": 7261766
+    "bytes": 7261766,
+    "ancillary": true,
+    "note": "Platform or study annotation, unused by the analysis. The deposited expression matrix already has gene identifiers."
   },
   {
     "path": "e_mtab_1980_public/E-MTAB-1980.idf.txt",
@@ -277,10 +280,13 @@
     "group": "E-MTAB-1980",
     "role": "E-MTAB-1980.idf.txt",
     "sha256": "7326265769294b5ec3ed58543a0cf1a9606d25a954284e8e9053772146259ab1",
-    "bytes": 2949
+    "bytes": 2949,
+    "ancillary": true,
+    "note": "Platform or study annotation, unused by the analysis. The deposited expression matrix already has gene identifiers."
   },
   {
     "path": "e_mtab_1980_public/E-MTAB-1980.sdrf.txt",
+    "ancillary": true,
     "url": "https://www.ebi.ac.uk/biostudies/files/E-MTAB-1980/E-MTAB-1980.sdrf.txt",
     "group": "E-MTAB-1980",
     "role": "E-MTAB-1980.sdrf.txt",
@@ -353,11 +359,19 @@
   },
   {
     "path": "CPTAC/Clark2019_TableS1.xlsx",
-    "url": "https://ars.els-cdn.com/content/image/1-s2.0-S0092867419311237-mmc1.xlsx",
+    "url": "https://pmc-oa-opendata.s3.amazonaws.com/PMC7331093.1/NIHMS1597713-supplement-Table_S1.xlsx",
     "group": "CPTAC clinical",
     "role": "clinical supplement",
-    "sha256": "3174a83fa98e0416bedaf28e4f7526b8a70f0fe1954da5994dbabe470f6fd078",
-    "bytes": 115514
+    "sha256": "ecd4647846a2f401319d7090a5d689a84a10bcd375ceba25c1355aaa47144c77",
+    "bytes": 120867,
+    "previous_versions": [
+      {
+        "url": "https://ars.els-cdn.com/content/image/1-s2.0-S0092867419311237-mmc1.xlsx",
+        "sha256": "3174a83fa98e0416bedaf28e4f7526b8a70f0fe1954da5994dbabe470f6fd078",
+        "bytes": 115514
+      }
+    ],
+    "note": "Clark et al. author manuscript supplementary workbook from PubMed Central. The original publisher copy remains a supported cache input."
   },
   {
     "path": "TRACERx/Supplementary_Table1.xlsx",
@@ -365,7 +379,8 @@
     "group": "TRACERx supplementary",
     "role": "public_input",
     "sha256": "ea8905df279c7cf9a703ffa9a7b2e8499f091358267bb692ddc4f6b99c457e2a",
-    "bytes": 439835
+    "bytes": 439835,
+    "ancillary": true
   },
   {
     "path": "JAVELIN/Motzer2020_Supplementary_Tables.xlsx",
@@ -522,18 +537,34 @@
   {
     "path": "CPTAC/Clark2019_TableS7.xlsx",
     "group": "CPTAC supplementary",
-    "url": "https://ars.els-cdn.com/content/image/1-s2.0-S0092867419311237-mmc7.xlsx",
+    "url": "https://pmc-oa-opendata.s3.amazonaws.com/PMC7331093.1/NIHMS1597713-supplement-Table_S7.xlsx",
     "role": "published_supplement",
-    "sha256": "8729820900628ffe791ac3d4300ee18eec0077eee3a8b9fbafbae09c687d528a",
-    "bytes": 3069842
+    "sha256": "7313722550c86f78e0637d70c6294ca1db61f7bed2e5ecd297e0852b9054d84c",
+    "bytes": 3245330,
+    "previous_versions": [
+      {
+        "url": "https://ars.els-cdn.com/content/image/1-s2.0-S0092867419311237-mmc7.xlsx",
+        "sha256": "8729820900628ffe791ac3d4300ee18eec0077eee3a8b9fbafbae09c687d528a",
+        "bytes": 3069842
+      }
+    ],
+    "note": "Clark et al. author manuscript supplementary workbook from PubMed Central. The original publisher copy remains a supported cache input."
   },
   {
     "path": "kinases/substrates.tsv",
     "group": "kinases",
     "url": "https://omnipathdb.org/enzsub?genesymbols=1&fields=sources,references",
     "role": "curated_kinase_sequence_reference",
-    "sha256": "c7ad35ea0f13dd546d444c5178c685f77810931e003d3c56601f443674953c6a",
-    "bytes": 4974142
+    "sha256": "7af04f2a05e39703eaf0972b202c644cbd06b4e6924de698f5c6f06b585686d4",
+    "bytes": 4974142,
+    "previous_versions": [
+      {
+        "url": "https://omnipathdb.org/enzsub?genesymbols=1&fields=sources,references",
+        "sha256": "c7ad35ea0f13dd546d444c5178c685f77810931e003d3c56601f443674953c6a",
+        "bytes": 4974142
+      }
+    ],
+    "note": "OmniPath enzyme-substrate export retrieved 2026-12-14. The prior checksum is retained for already-downloaded files."
   },
   {
     "path": "kinases/sequences_00.fasta",
@@ -625,6 +656,9 @@
   },
   {
     "path": "ClearCode34/Brooks2014_TableS3.doc",
+    "ancillary": true,
+    "published_extract": "config/clinical/Brooks2014_TableS3_reference.csv",
+    "extract_sha256": "6965163fb82c7b522bc31bb9dbb27ba7c24c02ad862787980944cc369b723bd5",
     "group": "ClearCode34",
     "url": "https://ars.els-cdn.com/content/image/1-s2.0-S030228381400164X-mmc3.doc",
     "role": "published_TCGA_reference_calls",
